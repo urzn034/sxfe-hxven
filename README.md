@@ -1,2 +1,2 @@
-# sxfe-hxven
-ur_safe_place
+# sxfehxvenweb 
+if this site does not feel right to you, pardon me. 'cause im a comsci student who NEVER try to learn how to make a good websites even for my own thing....

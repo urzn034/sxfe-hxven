@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>?</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="assets/images/lega.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zalando+Sans+SemiExpanded:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "IBM Plex Mono", monospace;
+      background-color: #0a0a0a;
+      color: #edebdc;
+      line-height: 1.6;
+      animation: fadeIn 0.5s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .close-btn {
+      position: fixed;
+      top: 25px;
+      left: 25px;
+      width: 40px;
+      height: 40px;
+      background: transparent;
+      border: 1px solid rgba(237, 235, 220, 0.3);
+      border-radius: 50%;
+      font-size: 18px;
+      color: rgba(237, 235, 220, 0.7);
+      cursor: pointer;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .close-btn:hover {
+      color: #edebdc;
+      border-color: rgba(237, 235, 220, 0.6);
+      background: rgba(237, 235, 220, 0.1);
+    }
+
+    .about-content {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 100px 50px 80px;
+      min-height: 100vh;
+    }
+
+    .artist-name {
+      font-family: "Zalando Sans SemiExpanded", sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: #edebdc;
+      margin-bottom: 25px;
+      letter-spacing: -0.5px;
+      text-align: left;
+    }
+
+    .bio {
+      margin-bottom: 40px;
+    }
+
+    .bio p {
+      font-size: 15px;
+      color: rgba(237, 235, 220, 0.9);
+      margin-bottom: 20px;
+      text-align: justify;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .bio strong {
+      color: #edebdc;
+      font-weight: 500;
+    }
+
+    .safe-haven-link {
+      color: #edebdc;
+      text-decoration: underline;
+      text-decoration-color: rgba(237, 235, 220, 0.5);
+      transition: all 0.3s ease;
+      font-style: normal;
+      position: relative;
+    }
+
+    .safe-haven-link:hover {
+      text-decoration-color: #edebdc;
+      color: #fff;
+    }
+
+    .representation {
+      margin-bottom: 40px;
+      padding: 20px;
+      background: rgba(10, 10, 10, 0.03);
+      border-radius: 8px;
+    }
+
+    .representation p {
+      font-size: 14px;
+      color: rgba(237, 235, 220, 0.8);
+      font-style: normal;
+      text-align: center;
+      margin: 0;
+    }
+
+    .contact-info {
+  display: flex;
+  justify-content: center; /* biar di tengah */
+  gap: 30px; /* jarak antar link */
+  padding: 20px 0;
+  border-top: 1px solid rgba(237, 235, 220, 0.2);
+}
+
+.contact-info a {
+  color: #edebdc;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+
+
+    .email-link {
+      color: #edebdc;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      display: inline-block;
+      margin-left: 10px;
+    }
+    
+
+    .email-link:hover {
+      background: rgba(237, 235, 220, 0.1);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+      animation: modalBackdropFadeIn 0.3s ease-out;
+    }
+
+    @keyframes modalBackdropFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: #1c1c1e;
+      border-radius: 20px;
+      width: 70%;
+      height: 60%;
+      max-width: 600px;
+      max-height: 500px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      animation: modalSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.1s ease-out, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+      border: none;
+      position: absolute;
+      will-change: transform;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-header {
+      background: #2c2c2e;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: move;
+      user-select: none;
+    }
+
+    .modal-title {
+      font-family: "Zalando Sans SemiExpanded", sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .modal-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .modal-minimize,
+    .modal-maximize,
+    .modal-close {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close {
+      background: #ff5f56;
+    }
+
+    .modal-minimize {
+      background: #ffbd2e;
+    }
+
+    .modal-maximize {
+      background: #28ca42;
+    }
+
+    .modal-close:hover {
+      background: #ff3b30;
+      transform: scale(1.1);
+    }
+
+    .modal-minimize:hover {
+      background: #ff9500;
+      transform: scale(1.1);
+    }
+
+    .modal-maximize:hover {
+      background: #30d158;
+      transform: scale(1.1);
+    }
+
+    .modal-body {
+      height: calc(100% - 60px);
+      position: relative;
+      overflow-y: auto;
+      padding: 25px;
+    }
+
+    .modal-text {
+      color: #ffffff;
+      font-family: "IBM Plex Mono", monospace;
+      line-height: 1.7;
+    }
+
+    .modal-text h3 {
+      font-family: "Zalando Sans SemiExpanded", sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .modal-text p {
+      font-size: 15px;
+      margin-bottom: 18px;
+      color: rgba(255, 255, 255, 0.9);
+      text-align: justify;
+      line-height: 1.6;
+    }
+
+    .modal-text .quote {
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.8);
+      text-align: center;
+      margin: 20px 0;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      border-left: 3px solid #edebdc;
+    }
+
+    .modal-text strong {
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .close-btn {
+        top: 20px;
+        left: 20px;
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+      }
+
+      .about-content {
+        padding: 80px 25px 50px;
+      }
+
+      .artist-name {
+        font-size: 30px;
+        margin-bottom: 20px;
+      }
+
+      .bio {
+        margin-bottom: 35px;
+      }
+
+      .bio p {
+        font-size: 14px;
+        margin-bottom: 18px;
+        line-height: 1.6;
+        text-align: justify;
+      }
+
+      .modal-content {
+        width: 85%;
+        height: 70%;
+        border-radius: 15px;
+      }
+
+      .modal-header {
+        padding: 12px 15px;
+      }
+
+      .modal-title {
+        font-size: 15px;
+      }
+
+      .modal-controls {
+        gap: 6px;
+      }
+
+      .modal-minimize,
+      .modal-maximize,
+      .modal-close {
+        width: 10px;
+        height: 10px;
+      }
+
+      .modal-body {
+        padding: 20px;
+      }
+
+      .modal-text h3 {
+        font-size: 20px;
+      }
+
+      .modal-text p {
+        font-size: 14px;
+      }
+
+      .representation {
+        margin-bottom: 35px;
+        padding: 18px;
+      }
+
+      .representation p {
+        font-size: 13px;
+      }
+
+      .contact-info {
+        padding: 20px 0;
+      }
+
+      .contact-info p {
+        font-size: 13px;
+      }
+
+      .email-link {
+        padding: 6px 12px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .about-content {
+        padding: 70px 20px 40px;
+      }
+
+      .artist-name {
+        font-size: 26px;
+      }
+
+      .bio p {
+        font-size: 13px;
+        text-align: justify;
+      }
+
+      .representation {
+        padding: 15px;
+      }
+
+      .modal-content {
+        width: 95%;
+        height: 80%;
+        border-radius: 12px;
+      }
+
+      .modal-header {
+        padding: 10px 12px;
+      }
+
+      .modal-title {
+        font-size: 14px;
+      }
+
+      .modal-controls {
+        gap: 4px;
+      }
+
+      .modal-minimize,
+      .modal-maximize,
+      .modal-close {
+        width: 8px;
+        height: 8px;
+      }
+
+      .modal-body {
+        padding: 15px;
+      }
+
+      .modal-text h3 {
+        font-size: 18px;
+      }
+
+      .modal-text p {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="close-btn" onclick="window.history.back()">
+    <i class="fas fa-times"></i>
+  </div>
+  <main class="about-content">
+    <h1 class="artist-name">SXFE HXVEN.</h1>
+
+    <div class="bio">
+      <p>Setagalih Gendewa Akbar, based in Jakarta, currently studying engineering. The program builds a structured way of thinking that focuses on analysis and problem-solving.</p>
+      
+      <p>Outside of studies, art plays a big role as a main hobby. It's a space to explore ideas, experiment with creativity, and find expression beyond routines.</p>
+      
+      <p>Balancing engineering and art creates a mix of precision and imagination, keeping life grounded yet open to new perspectives every day.</p>
+
+      <p>The name <strong><a href="https://en.wikipedia.org/wiki/Safe_haven" target="_blank" class="safe-haven-link">sxfe hxven</a></strong> is a word play on the phrase "safe haven," symbolizing a place of comfort and authenticity. This website is designed as a personal space for creators to share their work amidst busy schedules, with a focus on digital art, modern expression, and semi-realism.</p>
+    </div>
+
+    <div class="representation">
+      <p>thanks for your visit.</p>
+    </div>
+    
+
+ <div class="contact-info">
+  <a href="https://www.behance.net/ur zn" target="_blank">
+    <i class="fab fa-behance"></i>
+  </a>
+   <a href="https://instagram.com/ggndwa__" target="_blank">
+    <i class="fab fa-instagram"></i>
+  </a>
+
+  <a href="#" target="_blank">
+    <i class="fab fa-spotify"></i>
+  </a>
+  <a href="" target="_blank">
+    <i class="fas fa-envelope"></i>
+  </a>
+  
+ 
+</div>
+
+
+  </main>
+
+  <div id="modal" class="modal" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title">explaination</div>
+        <div class="modal-controls">
+          <button class="modal-close" onclick="closeModal()"></button>
+          <button class="modal-minimize" onclick="minimizeModal()"></button>
+          <button class="modal-maximize" onclick="maximizeModal()"></button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-text">
+          <h3>safe haven?</h3>
+          <p>A <strong>safe haven</strong> represents a sanctuary—a place where you can be your truest self without fear of judgment or harm. It's a space that offers protection, comfort, and peace amidst the chaos of everyday life.</p>
+          
+          
+          <p>For creators, artists, and dreamers, a safe haven becomes even more essential. It's where raw creativity flows unfiltered, where vulnerability transforms into strength, and where authentic expression finds its voice.</p>
+          
+          <p>This digital space, <strong>sxfe hxven</strong>, embodies that philosophy—creating an environment where art and authenticity coexist, where busy minds can find solace through creative expression, and where every piece shared becomes a bridge connecting hearts and stories.</p>
+          
+          <p>Welcome to this safe haven, where your creative journey is honored and your artistic voice is heard.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+</body>
+</html>

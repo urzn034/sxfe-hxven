@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>a place to hide</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="assets/images/lega.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zalando+Sans+SemiExpanded:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<div class="popup-overlay" id="popup">
+  <div class="popup">
+    <span class="close-btn" onclick="closePopup()">×</span>
+    <img src="assets/images/GREETINGS.png" alt="Welcome Meme">
+  </div>
+</div>
+
+  <header>
+    <nav class="nav-bar">
+      <div class="nav-left">
+        <a href="index.html" class="logo">SXFE HXVEN.</a>
+      </div>
+
+      <div class="nav-right">
+        <a href="arts.html">arts</a>
+        <a href="throwaways.html">throwaways</a>
+        <a href="device.html">gear</a>
+        <a href="about.html">about</a>
+      </div>
+
+      <a href="index.html" class="mobile-logo">SXFE HXVEN.</a>
+      
+      <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+        <div class="hamburger-line"></div>
+        <div class="hamburger-line"></div>
+        <div class="hamburger-line"></div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-main">
+          <a href="arts.html">arts</a>
+          <a href="throwaways.html">throwaways</a>
+          <a href="device.html">gear</a>
+          <a href="about.html">about</a>
+        </div>
+    
+      </div>
+    </nav>
+  </header>
+  
+  <div class="dashboard">
+    <img src="assets/images/desbor.jpeg" alt="Dashboard">
+  </div>
+
+  <div class="spotify-btn" onclick="toggleSpotify()">
+    <i class="fab fa-spotify"></i>
+  </div>
+
+  <div class="spotify-popup" id="spotifyPopup">
+    <iframe data-testid="embed-iframe" style="border-radius:12px"
+     src="https://open.spotify.com/embed/album/6LBiuhK7PZKjVXyMfPxPoh?utm_source=generator"
+     width="100%" height="352" frameBorder="0" allowfullscreen=""
+     allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+     loading="lazy"></iframe>
+  </div>
+
+  <script>
+    function toggleSpotify() {
+      const popup = document.getElementById("spotifyPopup");
+      popup.style.display = (popup.style.display === "block") ? "none" : "block";
+    }
+
+    function toggleMobileMenu() {
+      const menuToggle = document.querySelector('.mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      
+      menuToggle.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+
+      if (!mobileMenu.classList.contains('active')) {
+        const menuItems = mobileMenu.querySelectorAll('.mobile-menu-main a, .mobile-menu-icons a');
+        menuItems.forEach(item => {
+          item.style.animation = 'none';
+          setTimeout(() => {
+            item.style.animation = '';
+          }, 50);
+        });
+      }
+    }
+  </script>
+
+  <script>
+  
+function referrerIsSameOrigin() {
+  try {
+    const ref = document.referrer;
+    if (!ref) return false;
+    return new URL(ref).origin === location.origin;
+  } catch (e) {
+    return false;
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const popup = document.getElementById("popup");
+
+
+  if (!sessionStorage.getItem("greetingShown") && !referrerIsSameOrigin()) {
+    popup.style.display = "flex";
+    popup.setAttribute("aria-hidden", "false");
+    sessionStorage.setItem("greetingShown", "true");
+  } else {
+    popup.style.display = "none";
+    popup.setAttribute("aria-hidden", "true");
+  }
+});
+
+function closePopup() {
+  const popup = document.getElementById("popup");
+  popup.style.display = "none";
+  popup.setAttribute("aria-hidden", "true");
+}
+</script>
+
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-left">
+        <h3>SXHX.</h3>
+      </div>
+      
+      <div class="footer-center">
+        <a href="arts.html">arts</a>
+        <a href="throwaways.html">throwaways</a>
+        <a href="device.html">gear</a>
+        <a href="about.html">about</a>
+      </div>
+      
+      <div class="footer-right">
+         <a href="#"><i class="fab fa-behance"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="https://open.spotify.com/album/40QTqOBBxCEIQlLNdSjFQB?si=gYroLrk4QjmZZ4KBBrTIIQ"><i class="fab fa-spotify"></i></a>
+         <a href="" target="_blank">
+    <i class="fas fa-envelope"></i>
+  </a>
+      </div>
+    </div>
+    
+    <div class="footer-line"></div>
+    
+    <div class="footer-bottom">
+      <p>© 2025 SXFE HXVEN. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
