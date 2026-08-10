@@ -4,77 +4,488 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>th*o**w*ys</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Zalando+Sans+SemiExpanded:wght@700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Draggable.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap');
+    :root{
+      --paper: #edebdc;
+      --board: #ddd7c2;
+      --ink: #131310;
+      --ink-soft: rgba(19,19,16,0.62);
+      --tape: #c99a6b;
+      --pin: #8a2f2f;
+      --line: rgba(19,19,16,0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+    }
 
     body {
-      margin: 0;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #edebdc;
+      min-height: 100vh;
+      background: var(--board);
+      background-image: radial-gradient(rgba(19,19,16,0.05) 1px, transparent 1px);
+      background-size: 18px 18px;
       font-family: "IBM Plex Mono", monospace;
-      overflow: hidden;
-      position: relative;
+      color: var(--ink);
+      padding: 64px 20px 120px;
     }
 
-    body::before {
+    .board-head {
+      max-width: 980px;
+      margin: 0 auto 48px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .board-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .board-eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--pin);
+      display: inline-block;
+    }
+
+    .board-title {
+      font-family: "Zalando Sans SemiExpanded", sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: clamp(30px, 5vw, 46px);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      margin: 6px 0 0;
+    }
+
+    .board-back {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+      white-space: nowrap;
+      cursor: pointer;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: "IBM Plex Mono", monospace;
+    }
+
+    .board-back:hover { opacity: 0.6; }
+
+    .board {
+      max-width: 980px;
+      margin: 0 auto;
+      position: relative;
+      min-height: 900px;
+    }
+
+    @media (max-width: 760px) {
+      .board { min-height: 1500px; }
+    }
+    @media (max-width: 480px) {
+      .board { min-height: 1900px; }
+    }
+
+    .scrap {
+      position: absolute;
+      width: 260px;
+      background: var(--paper);
+      padding: 14px 14px 16px;
+      box-shadow: 3px 3px 0 rgba(19,19,16,0.18);
+      border: 1px solid rgba(19,19,16,0.1);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .scrap:active { cursor: grabbing; }
+
+    .scrap.is-dragging {
+      box-shadow: 8px 10px 18px rgba(19,19,16,0.28);
+    }
+
+    @media (max-width: 480px) {
+      .scrap { width: 84vw; max-width: 300px; }
+    }
+
+    .scrap::after {
       content: "";
       position: absolute;
-      inset: 0;
-      background: url("https://media.tenor.com/Wh6vj9Xv-NAAAAAd/distracted-boyfriend-meme.gif") center/cover no-repeat;
-      opacity: 0.15; 
-      pointer-events: none;
+      left: 0; right: 0; bottom: -7px;
+      height: 12px;
+      background: var(--paper);
+      clip-path: polygon(
+        0% 0%, 4% 100%, 9% 10%, 14% 90%, 19% 0%, 24% 100%, 29% 15%,
+        34% 85%, 39% 5%, 44% 100%, 49% 20%, 54% 90%, 59% 0%, 64% 100%,
+        69% 10%, 74% 85%, 79% 5%, 84% 100%, 89% 15%, 94% 90%, 100% 0%,
+        100% 100%, 0% 100%
+      );
     }
 
-    .content {
-      position: relative;
-      text-align: center;
-      z-index: 1;
+    .tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 64px;
+      height: 22px;
+      background: var(--tape);
+      opacity: 0.75;
+      background-image: repeating-linear-gradient(
+        115deg, rgba(255,255,255,0.15) 0 2px, transparent 2px 6px
+      );
     }
 
-    .gif {
+    .pin {
+      position: absolute;
+      top: -8px;
+      left: 14px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--pin);
+      box-shadow: 0 2px 0 rgba(19,19,16,0.25);
+    }
+
+    .scrap-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin: 4px 0 10px;
+    }
+
+    .scrap-media {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: rgba(19,19,16,0.05);
+      border: 1px dashed rgba(19,19,16,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
       margin-bottom: 10px;
     }
 
-    h1 {
+    .scrap-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .scrap-media.is-placeholder {
+      font-size: 11px;
+      color: var(--ink-soft);
+      text-align: center;
+      padding: 12px;
+      line-height: 1.5;
+    }
+
+    .scrap-note {
+      font-style: italic;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
       margin: 0;
-      font-size: 2rem;
-      font-weight: 700;
-      color: #000;
     }
 
-    .back-arrow {
-      margin-top: 12px;
-      font-size: 1.8rem;
+    .scrap-title {
+      font-family: "Zalando Sans SemiExpanded", sans-serif;
       font-weight: 700;
-      color: #000;
+      font-size: 15px;
+      margin: 0 0 6px;
+      text-transform: lowercase;
+    }
+
+    .scrap-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 12.5px;
+      line-height: 1.9;
+    }
+
+    .scrap-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .scrap-list .box {
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid var(--ink);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .scrap-list li.done .box {
+      background: var(--ink);
+    }
+
+    .scrap-list li.done span {
+      text-decoration: line-through;
+      color: var(--ink-soft);
+    }
+
+    .scrap-gif {
+      position: relative;
+    }
+
+    .scrap-gif .tenor-gif-embed {
+      display: block;
+      width: 100%;
+    }
+
+    .scrap-media.is-zoomable {
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .scrap-media.is-zoomable::before {
+      content: "+";
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 20px;
+      height: 20px;
+      background: rgba(19,19,16,0.7);
+      color: var(--paper);
+      font-size: 14px;
+      line-height: 20px;
+      text-align: center;
+      font-weight: 700;
+      z-index: 2;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(19,19,16,0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox img {
+      max-width: min(90vw, 720px);
+      max-height: 82vh;
+      object-fit: contain;
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.35);
+      transform: scale(0.92);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      background: none;
+      border: 1px solid rgba(237,235,220,0.4);
+      color: var(--paper);
+      width: 36px;
+      height: 36px;
+      font-size: 20px;
       cursor: pointer;
-      transition: color 0.2s ease;
+      font-family: "IBM Plex Mono", monospace;
     }
 
-    .back-arrow:hover {
-      color: #444;
+    .lightbox-close:hover { border-color: var(--paper); }
+
+    .footer-note {
+      max-width: 980px;
+      margin: 64px auto 0;
+      font-size: 11px;
+      color: var(--ink-soft);
+      text-align: center;
+      letter-spacing: 0.04em;
     }
   </style>
 </head>
 <body>
-  <div class="content">
-    <div class="gif">
-      <div class="tenor-gif-embed" 
-           data-postid="14774670791157440244" 
-           data-share-method="host" 
-           data-aspect-ratio="0.751004" 
-           data-width="500px">
-        <a href="https://tenor.com/view/azumanga-daiho-azumanga-osaka-ayumu-kasuga-gif-14774670791157440244">Azumanga Daiho Osaka GIF</a> 
-        from <a href="https://tenor.com/search/azumanga+daiho-gifs">Azumanga Daiho GIFs</a>
-      </div>
+
+  <div class="board-head">
+    <div>
+      <div class="board-eyebrow">unfiltered / scraps</div>
+      <h1 class="board-title">throwaways.</h1>
     </div>
-    <h1>under_construction</h1>
-    <div class="back-arrow" onclick="history.back()">←</div>
+    <button class="board-back" onclick="history.back()">← back to the real site</button>
+  </div>
+
+  <div class="board">
+
+    <div class="scrap scrap-gif" data-x="0" data-y="0" data-rot="-3">
+      <div class="pin"></div>
+      <div class="scrap-label">status: perpetual</div>
+      <div class="scrap-media">
+        <div class="tenor-gif-embed"
+             data-postid="14774670791157440244"
+             data-share-method="host"
+             data-aspect-ratio="0.751004"
+             data-width="100%">
+          <a href="https://tenor.com/view/azumanga-daiho-azumanga-osaka-ayumu-kasuga-gif-14774670791157440244">Azumanga Daiho Osaka GIF</a>
+          from <a href="https://tenor.com/search/azumanga+daiho-gifs">Azumanga Daiho GIFs</a>
+        </div>
+      </div>
+      <p class="scrap-title">under_construction</p>
+      <p class="scrap-note">you weren't supposed to find this page yet.</p>
+    </div>
+
+    <div class="scrap" data-x="330" data-y="40" data-rot="2">
+      <div class="tape"></div>
+      <div class="scrap-label">notes to self</div>
+      <ul class="scrap-list">
+        <li class="done"><span class="box"></span><span>fix hero scroll transition</span></li>
+        <li class="done"><span class="box"></span><span>font consistency across pages</span></li>
+        <li><span class="box"></span><span>actually finish arts.html filters</span></li>
+        <li><span class="box"></span><span>stop redesigning gear page at 2am</span></li>
+      </ul>
+    </div>
+
+    <div class="scrap" data-x="650" data-y="10" data-rot="-1.5">
+      <div class="pin"></div>
+      <div class="scrap-label">scan — 000X</div>
+      <div class="scrap-media is-zoomable">
+        <img src="assets/images/Cream and Beige Modern Aesthetic Vintage Art Exhibition Ticket.jpg" alt="Exhibition ticket stub">
+      </div>
+      <p class="scrap-note">a ticket i kept for no reason other than it looked nice.</p>
+    </div>
+
+    <div class="scrap" data-x="40" data-y="420" data-rot="2.5">
+      <div class="tape"></div>
+      <div class="scrap-label">wip / unfinished</div>
+      <div class="scrap-media is-placeholder">
+        drop a sketch, screenshot, or scan here — swap the src on this block
+      </div>
+      <p class="scrap-note">half a drawing that never got a face.</p>
+    </div>
+
+    <div class="scrap" data-x="360" data-y="470" data-rot="-2">
+      <div class="pin"></div>
+      <div class="scrap-label">overheard / self</div>
+      <p class="scrap-note">"it doesn't have to be good, it just has to exist somewhere."</p>
+    </div>
+
+    <div class="scrap" data-x="650" data-y="440" data-rot="1.5">
+      <div class="tape"></div>
+      <div class="scrap-label">wip / unfinished</div>
+      <div class="scrap-media is-placeholder">
+        another leftover — swap the src on this block
+      </div>
+      <p class="scrap-note">cut from the main site. kept here instead of deleted.</p>
+    </div>
+
+  </div>
+
+  <p class="footer-note">nothing here is finished. that's the point. (drag them around — click a photo to zoom)</p>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <img id="lightboxImg" src="" alt="">
   </div>
 
   <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+  <script src="page-transition.js"></script>
+
+  <script>
+  (function () {
+    var scraps = Array.prototype.slice.call(document.querySelectorAll('.scrap'));
+    var zIndexCounter = 10;
+
+    // Set initial scattered position + rotation from data attributes.
+    scraps.forEach(function (el) {
+      var x = parseFloat(el.dataset.x) || 0;
+      var y = parseFloat(el.dataset.y) || 0;
+      var rot = parseFloat(el.dataset.rot) || 0;
+      gsap.set(el, { x: x, y: y, rotation: rot, zIndex: zIndexCounter++ });
+    });
+
+    if (window.Draggable) {
+      gsap.registerPlugin(Draggable);
+      Draggable.create('.scrap', {
+        type: 'x,y',
+        edgeResistance: 0.6,
+        bounds: '.board',
+        onPress: function () {
+          zIndexCounter++;
+          gsap.set(this.target, { zIndex: zIndexCounter });
+          this.target.classList.add('is-dragging');
+          gsap.to(this.target, { rotation: '+=' + (Math.random() > 0.5 ? 1.5 : -1.5), duration: 0.15 });
+        },
+        onRelease: function () {
+          this.target.classList.remove('is-dragging');
+        }
+      });
+    }
+
+    // Lightbox zoom for real photos (skips placeholders / the gif).
+    var lightbox = document.getElementById('lightbox');
+    var lightboxImg = document.getElementById('lightboxImg');
+    var lightboxClose = document.getElementById('lightboxClose');
+
+    function openLightbox(src, alt) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || '';
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      gsap.fromTo(lightboxImg, { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'power2.out' });
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('.scrap-media.is-zoomable img').forEach(function (img) {
+      img.addEventListener('click', function (e) {
+        e.stopPropagation();
+        openLightbox(img.src, img.alt);
+      });
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  })();
+  </script>
 </body>
 </html>

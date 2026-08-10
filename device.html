@@ -4,8 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>art gears</title>
+  <meta name="description" content="Tools and equipment used to create digital and traditional artwork by SXFE HXVEN. — recommended art supplies, from sketching to final illustration.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SXFE HXVEN.">
+  <meta property="og:title" content="Gear — SXFE HXVEN.">
+  <meta property="og:description" content="Tools and equipment used to create digital and traditional artwork.">
+  <meta property="og:image" content="https://sxfehxven.com/assets/images/lega.jpeg">
+  <meta property="og:url" content="https://sxfehxven.com/device.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gear — SXFE HXVEN.">
+  <meta name="twitter:description" content="Tools and equipment used to create digital and traditional artwork.">
+  <meta name="twitter:image" content="https://sxfehxven.com/assets/images/lega.jpeg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="style-device.css">
+  <link rel="stylesheet" href="nav-shared.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zalando+Sans+SemiExpanded:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
@@ -13,7 +25,11 @@
   
 </head>
 <body>
-  <header>
+
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <header id="siteHeader">
     <nav class="nav-bar">
       <div class="nav-left">
         <a href="index.html" class="logo">SXFE HXVEN.</a>
@@ -24,29 +40,54 @@
         <a href="throwaways.html">throwaways</a>
         <a href="device.html">gear</a>
         <a href="about.html">about</a>
+        <div class="nav-clock" id="navClock" aria-hidden="true">
+          <span class="nav-clock__dot"></span>
+          <span id="navClockTime">JKT --:--</span>
+        </div>
       </div>
 
       <a href="index.html" class="mobile-logo">SXFE HXVEN.</a>
-      
-      <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
-        <div class="hamburger-line"></div>
-        <div class="hamburger-line"></div>
-        <div class="hamburger-line"></div>
-      </div>
 
-      <div class="mobile-menu" id="mobileMenu">
-        <div class="mobile-menu-main">
-          <a href="arts.html">arts</a>
-          <a href="throwaways.html">throwaways</a>
-          <a href="device.html">gear</a>
-          <a href="about.html">about</a>
-        </div>
-      </div>
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle"
+        onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <span class="mobile-menu-toggle__icon">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+        <span class="mobile-menu-toggle__close" aria-hidden="true">&times;</span>
+      </button>
     </nav>
   </header>
 
+  <!-- Full-screen mobile nav overlay -->
+  <div class="mobile-nav" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-nav__inner">
+      <div class="mobile-nav__top">
+        <span class="mobile-nav__label">Navigation / SXFE HXVEN.</span>
+        <button type="button" class="mobile-nav__close" onclick="toggleMobileMenu()" aria-label="Close menu">
+          <span class="mobile-nav__close-glyph">&times;</span> Close
+        </button>
+      </div>
+
+      <nav class="mobile-nav__list">
+        <a href="index.html" class="mobile-nav__item"><span class="mobile-nav__index">1</span>Home</a>
+        <a href="arts.html" class="mobile-nav__item"><span class="mobile-nav__index">2</span>Arts</a>
+        <a href="throwaways.html" class="mobile-nav__item"><span class="mobile-nav__index">3</span>Throwaways</a>
+        <a href="device.html" class="mobile-nav__item"><span class="mobile-nav__index">4</span>Gear</a>
+        <a href="about.html" class="mobile-nav__item"><span class="mobile-nav__index">5</span>About</a>
+      </nav>
+
+      <div class="mobile-nav__bottom">
+        <span>Digital Art / Semi-Realism</span>
+        <span>Jakarta, ID</span>
+      </div>
+    </div>
+  </div>
+
   <div class="main-content">
     <div class="gear-header">
+      <span class="gear-eyebrow">Studio Setup</span>
       <h1>gear.</h1>
       <p class="gear-description">
         tools and equipment i currently use or i have used to create digital and traditional artwork. from sketching to final illustrations, these are my recommended art supplies. 
@@ -55,126 +96,72 @@
     </div>
 
     <div class="category-filters">
-      <button class="filter-btn active" onclick="filterGear('all')">
-        <i class=></i> all
-      </button>
-      <button class="filter-btn" onclick="filterGear('digital')">
-        <i class=></i> digital
-      </button>
-      <button class="filter-btn" onclick="filterGear('traditional')">
-        <i class=></i> traditional
-      </button>
-      <button class="filter-btn" onclick="filterGear('accessories')">
-        <i class=></i> accessories
-      </button>
-      <button class="filter-btn" onclick="filterGear('recommended')">
-        <i class=></i> recommended
-      </button>
+      <button class="filter-btn active" onclick="filterGear('all')">all</button>
+      <button class="filter-btn" onclick="filterGear('digital')">digital</button>
+      <button class="filter-btn" onclick="filterGear('traditional')">traditional</button>
+      <button class="filter-btn" onclick="filterGear('accessories')">accessories</button>
+      <button class="filter-btn" onclick="filterGear('recommended')">recommended</button>
     </div>
 
     <div class="gear-grid">
       <div class="gear-card" data-category="digital">
         <div class="gear-image">
-          <img src="assets/images/leptop.png" alt="display">
+          <img src="assets/images/leptop.png" alt="ASUS Vivobook 14 Flip">
         </div>
-        <div class="gear-brand">ASUS</div>
-        <h3 class="gear-name">Vivobook 14 Flip</h3>
-        <p class="gear-description-card">a versatile laptop, used as secondary display monitor for digital drawing or designing.</p>
-        <button class="buy-button" onclick="window.open('https://id.store.asus.com/vivobook-flip-14-tm420.html')">
-  <i class="fas fa-shopping-cart"></i> check out
-</button>
-
-        </button>
+        <div class="gear-info">
+          <div class="gear-brand">ASUS</div>
+          <h3 class="gear-name">Vivobook 14 Flip</h3>
+          <p class="gear-description-card">a versatile laptop, used as secondary display monitor for digital drawing or designing.</p>
+        </div>
+        <button class="buy-button" onclick="window.open('https://id.store.asus.com/vivobook-flip-14-tm420.html')">view listing →</button>
       </div>
+
       <div class="gear-card" data-category="digital accessories recommended">
         <div class="gear-image">
-          <img src="assets/images/anjay.png" alt="gatau">
+          <img src="assets/images/anjay.png" alt="Art Glove">
         </div>
-        <div class="gear-brand">Various</div>
-        <h3 class="gear-name">Art Glove (right handed)</h3>
-        <p class="gear-description-card">reduce friction and prevent smudges while drawing on digital displays.</p>
-        <div class="gear-status status-recommended">Recommended</div>
-        <button class="buy-button">
-          <i class="fas fa-shopping-cart"></i> check out
-        </button>
+        <div class="gear-info">
+          <div class="gear-brand">Various</div>
+          <h3 class="gear-name">Art Glove (right handed)</h3>
+          <p class="gear-description-card">reduce friction and prevent smudges while drawing on digital displays.</p>
+          <div class="gear-status status-recommended">Recommended</div>
+        </div>
+        <button class="buy-button">view listing →</button>
       </div>
 
       <div class="gear-card" data-category="digital">
         <div class="gear-image">
-          <img src="assets/images/pulpen.png" alt="pen">
+          <img src="assets/images/pulpen.png" alt="ASUS Pen 1.0">
         </div>
-        <div class="gear-brand">ASUS</div>
-        <h3 class="gear-name">Pen 1.0</h3>
-        <p class="gear-description-card">the essential stylus, simple and precise.</p>
-        <button class="buy-button">
-          <i class="fas fa-shopping-cart"></i> check out
-        </button>
+        <div class="gear-info">
+          <div class="gear-brand">ASUS</div>
+          <h3 class="gear-name">Pen 1.0</h3>
+          <p class="gear-description-card">the essential stylus, simple and precise.</p>
+        </div>
+        <button class="buy-button">view listing →</button>
       </div>
 
-      <div class="gear-card" data-category=" traditional recommended">
+      <div class="gear-card" data-category="traditional recommended">
         <div class="gear-image">
-          <img src="assets/images/Faber-Castell_TK-Fine_Mechanical_Pencil_0.5mm.jpg" alt="glove">
+          <img src="assets/images/Faber-Castell_TK-Fine_Mechanical_Pencil_0.5mm.jpg" alt="Faber-Castell Mechanical Pencil">
         </div>
-        <div class="gear-brand">Faber-Castell</div>
-        <h3 class="gear-name">Mechanical Pencil 0,5 mm</h3>
-        <p class="gear-description-card">precision and comfort for sketching and detailed notes.</p>
-        <div class="gear-status status-recommended">Recommended</div>
-        <button class="buy-button" onclick="window.open('https://www.tokopedia.com/groceranstation/pensil-mekanik-faber-castell-grip-matic-1318-0-5-mm?extParam=ivf%3Dfalse%26keyword%3Dfaber+castell+pensil+mekanik%5C%26search_id%3D2025092408142911B9842E0A271F13ATNR%26src%3Dsearch&t_id=1758701484899&t_st=2&t_pp=search_result&t_efo=search_pure_goods_card&t_ef=goods_search&t_sm=&t_spt=search_result')">
-          <i class="fas fa-shopping-cart"></i> check out
-        </button>
+        <div class="gear-info">
+          <div class="gear-brand">Faber-Castell</div>
+          <h3 class="gear-name">Mechanical Pencil 0,5 mm</h3>
+          <p class="gear-description-card">precision and comfort for sketching and detailed notes.</p>
+          <div class="gear-status status-recommended">Recommended</div>
+        </div>
+        <button class="buy-button" onclick="window.open('https://www.tokopedia.com/groceranstation/pensil-mekanik-faber-castell-grip-matic-1318-0-5-mm')">view listing →</button>
       </div>
     </div>
   </div>
 
-  <footer>
-    <div class="footer-container">
-      <div class="footer-left">
-        <h3>SXHX.</h3>
-      </div>
-      
-      <div class="footer-center">
-        <a href="arts.html">arts</a>
-        <a href="throwaways.html">throwaways</a>
-        <a href="device.html">gear</a>
-        <a href="about.html">about</a>
-      </div>
-      
-      <div class="footer-right">
-        <a href="#"><i class="fab fa-behance"></i></a>
-        <a href="#"><i class="fab fa-instagram"></i></a>
-        <a href="https://open.spotify.com/album/40QTqOBBxCEIQlLNdSjFQB?si=gYroLrk4QjmZZ4KBBrTIIQ"><i class="fab fa-spotify"></i></a>
-        <a href="" target="_blank">
-          <i class="fas fa-envelope"></i>
-        </a>
-      </div>
-    </div>
-    
-    <div class="footer-line"></div>
-    
-    <div class="footer-bottom">
-      <p>© 2025 SXFE HXVEN. All rights reserved.</p>
-    </div>
-  </footer>
-
+  <script src="page-transition.js"></script>
+  <script src="nav-shared.js"></script>
+  <script src="lens-effect.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <script src="anime-enhancements.js"></script>
   <script>
-    function toggleMobileMenu() {
-      const menuToggle = document.querySelector('.mobile-menu-toggle');
-      const mobileMenu = document.getElementById('mobileMenu');
-      
-      menuToggle.classList.toggle('active');
-      mobileMenu.classList.toggle('active');
-      
-      if (!mobileMenu.classList.contains('active')) {
-        const menuItems = mobileMenu.querySelectorAll('.mobile-menu-main a');
-        menuItems.forEach(item => {
-          item.style.animation = 'none';
-          setTimeout(() => {
-            item.style.animation = '';
-          }, 50);
-        });
-      }
-    }
-
     function filterGear(category) {
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.classList.remove('active');

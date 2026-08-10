@@ -4,15 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>a place to hide</title>
+  <meta name="description" content="SXFE HXVEN. — digital art portfolio of Setagalih Gendewa Akbar. Fan art, album concepts, and editorial studies made between lecture halls and late-night focus.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SXFE HXVEN.">
+  <meta property="og:title" content="SXFE HXVEN. — A Space To Stay Unfiltered">
+  <meta property="og:description" content="Digital art portfolio — fan art, album concepts, and editorial studies. Jakarta, ID.">
+  <meta property="og:image" content="https://sxfehxven.com/assets/images/lega.jpeg">
+  <meta property="og:url" content="https://sxfehxven.com/index.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SXFE HXVEN. — A Space To Stay Unfiltered">
+  <meta name="twitter:description" content="Digital art portfolio — fan art, album concepts, and editorial studies. Jakarta, ID.">
+  <meta name="twitter:image" content="https://sxfehxven.com/assets/images/lega.jpeg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="icon" type="image/png" href="assets/images/lega.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zalando+Sans+SemiExpanded:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
 </head>
 <body>
+
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
 <div class="popup-overlay" id="popup">
   <div class="popup">
@@ -21,7 +37,7 @@
   </div>
 </div>
 
-  <header>
+  <header id="siteHeader">
     <nav class="nav-bar">
       <div class="nav-left">
         <a href="index.html" class="logo">SXFE HXVEN.</a>
@@ -32,59 +48,312 @@
         <a href="throwaways.html">throwaways</a>
         <a href="device.html">gear</a>
         <a href="about.html">about</a>
+        <div class="nav-clock" id="navClock" aria-hidden="true">
+          <span class="nav-clock__dot"></span>
+          <span id="navClockTime">JKT --:--</span>
+        </div>
       </div>
 
       <a href="index.html" class="mobile-logo">SXFE HXVEN.</a>
-      
-      <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
-        <div class="hamburger-line"></div>
-        <div class="hamburger-line"></div>
-        <div class="hamburger-line"></div>
-      </div>
 
-      <div class="mobile-menu" id="mobileMenu">
-        <div class="mobile-menu-main">
-          <a href="arts.html">arts</a>
-          <a href="throwaways.html">throwaways</a>
-          <a href="device.html">gear</a>
-          <a href="about.html">about</a>
-        </div>
-    
-      </div>
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle"
+        onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <span class="mobile-menu-toggle__icon">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+        <span class="mobile-menu-toggle__close" aria-hidden="true">&times;</span>
+      </button>
     </nav>
   </header>
+
+  <!-- Full-screen mobile nav overlay -->
+  <div class="mobile-nav" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-nav__inner">
+      <div class="mobile-nav__top">
+        <span class="mobile-nav__label">Navigation / SXFE HXVEN.</span>
+        <button type="button" class="mobile-nav__close" onclick="toggleMobileMenu()" aria-label="Close menu">
+          <span class="mobile-nav__close-glyph">&times;</span> Close
+        </button>
+      </div>
+
+      <nav class="mobile-nav__list">
+        <a href="index.html" class="mobile-nav__item"><span class="mobile-nav__index">1</span>Home</a>
+        <a href="arts.html" class="mobile-nav__item"><span class="mobile-nav__index">2</span>Arts</a>
+        <a href="throwaways.html" class="mobile-nav__item"><span class="mobile-nav__index">3</span>Throwaways</a>
+        <a href="device.html" class="mobile-nav__item"><span class="mobile-nav__index">4</span>Gear</a>
+        <a href="about.html" class="mobile-nav__item"><span class="mobile-nav__index">5</span>About</a>
+      </nav>
+
+      <div class="mobile-nav__bottom">
+        <span>Digital Art / Semi-Realism</span>
+        <span>Jakarta, ID</span>
+      </div>
+    </div>
+  </div>
   
-  <div class="dashboard">
-    <img src="assets/images/desbor.jpeg" alt="Dashboard">
-  </div>
+  <main class="home-main">
 
-  <div class="spotify-btn" onclick="toggleSpotify()">
-    <i class="fab fa-spotify"></i>
-  </div>
+    <!-- SECTION ROADMAP — scrollspy nav, not the main navbar.
+         Shows which section is currently in view and lets you
+         jump between them. JS in home.js toggles .is-active and
+         sets the fill height on scroll. -->
+    <nav class="roadmap roadmap--hidden" id="roadmap" aria-label="Section progress">
+      <div class="roadmap__track" aria-hidden="true">
+        <div class="roadmap__fill" id="roadmapFill"></div>
+      </div>
+      <ul class="roadmap__list">
+        <li class="roadmap__item">
+          <a href="#home-hero" class="roadmap__dot" data-section="home-hero" aria-label="Home">
+            <span class="roadmap__label">Home</span>
+          </a>
+        </li>
+        <li class="roadmap__item">
+          <a href="#about-preview" class="roadmap__dot" data-section="about-preview" aria-label="About">
+            <span class="roadmap__label">About</span>
+          </a>
+        </li>
+        <li class="roadmap__item">
+          <a href="#work-preview" class="roadmap__dot" data-section="work-preview" aria-label="Work">
+            <span class="roadmap__label">Work</span>
+          </a>
+        </li>
+        <li class="roadmap__item">
+          <a href="#contact-preview" class="roadmap__dot" data-section="contact-preview" aria-label="Contact">
+            <span class="roadmap__label">Contact</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
 
-  <div class="spotify-popup" id="spotifyPopup">
-    <iframe data-testid="embed-iframe" style="border-radius:12px"
-     src="https://open.spotify.com/embed/album/6LBiuhK7PZKjVXyMfPxPoh?utm_source=generator"
-     width="100%" height="352" frameBorder="0" allowfullscreen=""
-     allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-     loading="lazy"></iframe>
-  </div>
+    <!-- 1. HERO -->
+    <section class="home-hero" id="home-hero">
+      <div class="home-hero__frame">
+        <span class="home-corner home-corner--tl" aria-hidden="true"></span>
+        <span class="home-corner home-corner--br" aria-hidden="true"></span>
+
+        <div class="home-hero__meta">
+          <span>■ Digital Art / Semi-Realism</span>
+          <span>Est. 2024 — Jakarta, ID</span>
+        </div>
+
+        <div class="home-hero__layout">
+          <div class="home-hero__title-col">
+            <h1 class="home-hero__title">
+              <span>A Space</span>
+              <span>To Stay</span>
+              <span class="is-glitch">Unfiltered.</span>
+            </h1>
+
+            <div class="home-hero__cta" data-reveal>
+              <a href="#contact-preview" class="home-link home-hero__cta-link">
+                <i class="fas fa-envelope"></i> Get In Touch
+              </a>
+              <span class="home-hero__cta-note">hello@sxfehxven.com</span>
+            </div>
+          </div>
+
+          <div class="home-hero__image-outer">
+            <div class="home-hero__image-wrap">
+              <img src="assets/images/lega.jpeg" alt="Featured artwork by SXFE HXVEN" class="home-hero__image" id="heroParallaxImg">
+            </div>
+          </div>
+        </div>
+
+        <div class="home-hero__ticker" aria-hidden="true">
+          <div class="home-hero__ticker-track" id="heroTickerTrack">
+            <div class="home-hero__ticker-group">
+              <span>Digital Painting</span><span class="home-hero__ticker-dot">◆</span>
+              <span>Glitch Study</span><span class="home-hero__ticker-dot">◆</span>
+              <span>Album Art</span><span class="home-hero__ticker-dot">◆</span>
+              <span>Character Design</span><span class="home-hero__ticker-dot">◆</span>
+              <span>Editorial</span><span class="home-hero__ticker-dot">◆</span>
+            </div>
+            <div class="home-hero__ticker-group" aria-hidden="true">
+              <span>Digital Painting</span><span class="home-hero__ticker-dot">◆</span>
+              <span>Glitch Study</span><span class="home-hero__ticker-dot">◆</span>
+              <span>Album Art</span><span class="home-hero__ticker-dot">◆</span>
+              <span>Character Design</span><span class="home-hero__ticker-dot">◆</span>
+              <span>Editorial</span><span class="home-hero__ticker-dot">◆</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section class="home-about" id="about-preview">
+      <div class="home-about__inner">
+        <span class="home-label" data-reveal>About Sxfe Hxven</span>
+
+        <div class="home-about__grid">
+          <h2 class="home-about__headline" data-reveal>
+            Engineering<br>
+            Precision Meets<br>
+            Raw Expression
+          </h2>
+
+          <div class="home-about__body" data-reveal>
+            <p>Setagalih Gendewa Akbar, based in Jakarta, currently studying engineering — a discipline built on analysis and problem-solving.</p>
+            <p>Outside of studies, art takes over. It's a space to experiment, break rules, and find expression beyond routine.</p>
+            <p>The name <strong>sxfe hxven</strong> is a play on "safe haven" — a personal space where precision and imagination sit side by side.</p>
+            <a href="about.html" class="home-link">More About Me →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ART / WORK PREVIEW -->
+    <section class="home-work" id="work-preview">
+      <div class="home-work__inner">
+
+        <div class="home-work__head">
+          <div>
+            <span class="home-label" data-reveal>Selected Work</span>
+            <h2 class="home-work__headline" data-reveal>Archive Of Art</h2>
+          </div>
+          <p class="home-work__intro" data-reveal>Fan art, album concepts, and editorial studies — a running archive made between lecture halls, deadlines, and late-night focus.</p>
+        </div>
+
+        <div class="home-work__row home-work__row--a">
+          <a class="home-work__item home-work__item--feature" href="arts.html">
+            <span class="home-work__num">01</span>
+            <img src="assets/images/claire.jpeg" alt="Clair Obscure Expedition 33" loading="lazy">
+            <span class="home-work__tagline">Fan Art</span>
+            <span class="home-work__caption"><span>Clair Obscur Expedition 33</span><em>2025</em></span>
+          </a>
+          <a class="home-work__item" href="arts.html">
+            <span class="home-work__num">02</span>
+            <img src="assets/images/reveur real (1).jpeg" alt="Reveur, R&amp;B Album Concept" loading="lazy">
+            <span class="home-work__tagline">Album Art</span>
+            <span class="home-work__caption"><span>Reveur</span><em>2024</em></span>
+          </a>
+          <a class="home-work__item" href="arts.html">
+            <span class="home-work__num">03</span>
+            <img src="assets/images/bewitched.jpeg" alt="VOGUE Bewitched" loading="lazy">
+            <span class="home-work__tagline">Editorial</span>
+            <span class="home-work__caption"><span>VOGUE Bewitched</span><em>2025</em></span>
+          </a>
+        </div>
+
+        <div class="home-work__row home-work__row--b">
+          <a class="home-work__item" href="arts.html">
+            <span class="home-work__num">04</span>
+            <img src="assets/images/fluorescent.jpeg" alt="Fluorescent" loading="lazy">
+            <span class="home-work__tagline">Portrait</span>
+            <span class="home-work__caption"><span>Fluorescent</span><em>2025</em></span>
+          </a>
+          <a class="home-work__item home-work__item--feature" href="arts.html">
+            <span class="home-work__num">05</span>
+            <img src="assets/images/gwh.jpeg" alt="Good Will Hunting" loading="lazy">
+            <span class="home-work__tagline">Character Study</span>
+            <span class="home-work__caption"><span>Good Will Hunting</span><em>2025</em></span>
+          </a>
+          <a class="home-work__item" href="arts.html">
+            <span class="home-work__num">06</span>
+            <img src="assets/images/album 1.jpeg" alt="Call Me If You Get Lost: Alternative" loading="lazy">
+            <span class="home-work__tagline">Album Art</span>
+            <span class="home-work__caption"><span>CMIYGL: Alt</span><em>2025</em></span>
+          </a>
+        </div>
+
+        <div class="home-work__cta" data-reveal>
+          <span class="home-work__count">07 pieces archived</span>
+          <a href="arts.html" class="home-link">View All Art →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CONTACT -->
+    <section class="home-contact" id="contact-preview">
+      <div class="home-contact__inner">
+        <div class="home-contact__layout">
+
+          <div class="home-contact__intro-col">
+            <span class="home-label" data-reveal>Get In Touch</span>
+            <h2 class="home-contact__headline" data-reveal>Let's<br>Make<br>Something.</h2>
+            <p class="home-contact__intro" data-reveal>Open for freelance illustration, album/editorial work, and collabs worth staying up late for.</p>
+            <div class="home-contact__email-row" data-reveal>
+              <a href="mailto:hello@sxfehxven.com" class="home-contact__email">hello@sxfehxven.com</a>
+            </div>
+          </div>
+
+          <div class="home-contact__card" data-reveal>
+            <div class="home-contact__status">
+              <span class="home-contact__status-dot"></span>
+              Open For Commissions
+            </div>
+
+            <p class="home-contact__prompt">What would you like to do next?</p>
+
+            <button type="button" class="home-contact__action home-contact__action--toggle" id="contactFormToggle" aria-expanded="false" aria-controls="contactFormPanel">
+              Send me a message for hiring or collaboration
+            </button>
+
+            <form class="home-contact__form" id="contactFormPanel" hidden>
+              <label class="home-contact__field">
+                <span>Your name</span>
+                <input type="text" name="name" id="contactName" placeholder="e.g. Alex" required>
+              </label>
+
+              <label class="home-contact__field">
+                <span>What's this about</span>
+                <select name="reason" id="contactReason">
+                  <option value="Commission Inquiry">Commission</option>
+                  <option value="Collab Proposal">Collab / project</option>
+                  <option value="Just Saying Hi">Just saying hi</option>
+                </select>
+              </label>
+
+              <label class="home-contact__field">
+                <span>Message</span>
+                <textarea name="message" id="contactMessage" rows="3" placeholder="Tell me a bit about what you have in mind..." required></textarea>
+              </label>
+
+              <button type="submit" class="home-contact__form-submit">Compose Email →</button>
+              <p class="home-contact__form-hint">Opens your email app with everything filled in — nothing sends from here.</p>
+            </form>
+
+            <a href="https://instagram.com/ggndwa__" target="_blank" rel="noopener" class="home-contact__action">
+              Message me on Instagram
+            </a>
+
+            <div class="home-contact__socials">
+              <a href="https://www.behance.net/urzn" target="_blank" rel="noopener" aria-label="Behance"><i class="fab fa-behance"></i></a>
+              <a href="https://instagram.com/ggndwa__" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="https://open.spotify.com/album/40QTqOBBxCEIQlLNdSjFQB?si=gYroLrk4QjmZZ4KBBrTIIQ" target="_blank" rel="noopener" aria-label="Spotify"><i class="fab fa-spotify"></i></a>
+              <a href="mailto:hello@sxfehxven.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
 
   <script>
-    function toggleSpotify() {
-      const popup = document.getElementById("spotifyPopup");
-      popup.style.display = (popup.style.display === "block") ? "none" : "block";
-    }
-
     function toggleMobileMenu() {
-      const menuToggle = document.querySelector('.mobile-menu-toggle');
+      const menuToggle = document.getElementById('mobileMenuToggle');
       const mobileMenu = document.getElementById('mobileMenu');
-      
-      menuToggle.classList.toggle('active');
-      mobileMenu.classList.toggle('active');
+      const isOpen = mobileMenu.classList.toggle('active');
 
-      if (!mobileMenu.classList.contains('active')) {
-        const menuItems = mobileMenu.querySelectorAll('.mobile-menu-main a, .mobile-menu-icons a');
+      menuToggle.classList.toggle('active', isOpen);
+      menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+      mobileMenu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+
+      // lock page scroll while the full-screen menu is open
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+
+      if (!isOpen) {
+        const menuItems = mobileMenu.querySelectorAll('.mobile-nav__item');
         menuItems.forEach(item => {
           item.style.animation = 'none';
           setTimeout(() => {
@@ -93,6 +362,20 @@
         });
       }
     }
+
+    // Close the menu automatically if the viewport grows past mobile size
+    // (e.g. rotating a tablet, or resizing a browser window)
+    window.addEventListener('resize', function () {
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuToggle = document.getElementById('mobileMenuToggle');
+      if (window.innerWidth > 768 && mobileMenu.classList.contains('active')) {
+        mobileMenu.classList.remove('active');
+        menuToggle.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+    });
   </script>
 
   <script>
@@ -128,35 +411,51 @@ function closePopup() {
 }
 </script>
 
+  <script>
+  (function () {
+    var toggle = document.getElementById('contactFormToggle');
+    var panel = document.getElementById('contactFormPanel');
+    if (!toggle || !panel) return;
 
-  <footer>
-    <div class="footer-container">
-      <div class="footer-left">
-        <h3>SXHX.</h3>
-      </div>
-      
-      <div class="footer-center">
-        <a href="arts.html">arts</a>
-        <a href="throwaways.html">throwaways</a>
-        <a href="device.html">gear</a>
-        <a href="about.html">about</a>
-      </div>
-      
-      <div class="footer-right">
-         <a href="#"><i class="fab fa-behance"></i></a>
-        <a href="#"><i class="fab fa-instagram"></i></a>
-        <a href="https://open.spotify.com/album/40QTqOBBxCEIQlLNdSjFQB?si=gYroLrk4QjmZZ4KBBrTIIQ"><i class="fab fa-spotify"></i></a>
-         <a href="" target="_blank">
-    <i class="fas fa-envelope"></i>
-  </a>
-      </div>
-    </div>
-    
-    <div class="footer-line"></div>
-    
-    <div class="footer-bottom">
-      <p>© 2025 SXFE HXVEN. All rights reserved.</p>
-    </div>
-  </footer>
+    toggle.addEventListener('click', function () {
+      var opening = panel.hasAttribute('hidden');
+      if (opening) {
+        panel.removeAttribute('hidden');
+        requestAnimationFrame(function () { panel.classList.add('is-open'); });
+        document.getElementById('contactName').focus();
+      } else {
+        panel.classList.remove('is-open');
+        setTimeout(function () { panel.setAttribute('hidden', ''); }, 400);
+      }
+      toggle.setAttribute('aria-expanded', String(opening));
+    });
+
+    panel.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('contactName').value.trim() || 'there';
+      var reason = document.getElementById('contactReason').value;
+      var message = document.getElementById('contactMessage').value.trim();
+
+      var subject = reason + ' — from ' + name;
+      var body = 'Hi Sxfe,\n\n' + message + '\n\n— ' + name;
+
+      var mailto = 'mailto:hello@sxfehxven.com'
+        + '?subject=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(body);
+
+      window.location.href = mailto;
+    });
+  })();
+  </script>
+
+  <script src="page-transition.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="home.js"></script>
+  <script src="lens-effect.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <script src="anime-enhancements.js"></script>
+  <noscript><style>.home-main [data-reveal]{opacity:1!important;transform:none!important;}</style></noscript>
+
 </body>
 </html>

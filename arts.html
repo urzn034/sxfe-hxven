@@ -4,17 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>selected arts</title>
+  <meta name="description" content="Selected digital art by SXFE HXVEN. — fan art, album concepts, and editorial studies. Browse the full archive.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SXFE HXVEN.">
+  <meta property="og:title" content="Selected Arts — SXFE HXVEN.">
+  <meta property="og:description" content="Fan art, album concepts, and editorial studies from the SXFE HXVEN. archive.">
+  <meta property="og:image" content="https://sxfehxven.com/assets/images/claire.jpeg">
+  <meta property="og:url" content="https://sxfehxven.com/arts.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Selected Arts — SXFE HXVEN.">
+  <meta name="twitter:description" content="Fan art, album concepts, and editorial studies from the SXFE HXVEN. archive.">
+  <meta name="twitter:image" content="https://sxfehxven.com/assets/images/claire.jpeg">
   <link rel="stylesheet" href="style-arts.css">
   <link rel="stylesheet" href="modal.css">
+  <link rel="stylesheet" href="nav-shared.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="icon" type="image/png" href="assets/images/lega.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zalando+Sans+SemiExpanded:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-   <header>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+   <header id="siteHeader">
     <nav class="nav-bar">
       <div class="nav-left">
         <a href="index.html" class="logo">SXFE HXVEN.</a>
@@ -25,27 +41,50 @@
         <a href="throwaways.html">throwaways</a>
         <a href="device.html">gear</a>
         <a href="about.html">about</a>
+        <div class="nav-clock" id="navClock" aria-hidden="true">
+          <span class="nav-clock__dot"></span>
+          <span id="navClockTime">JKT --:--</span>
+        </div>
       </div>
 
       <a href="index.html" class="mobile-logo">SXFE HXVEN.</a>
-      <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
-        <div class="hamburger-line"></div>
-        <div class="hamburger-line"></div>
-        <div class="hamburger-line"></div>
-      </div>
 
-      <div class="mobile-menu" id="mobileMenu">
-        <div class="mobile-menu-main">
-          <a href="arts.html">arts</a>
-          <a href="throwaways.html">throwaways</a>
-          <a href="device.html">gear</a>
-          <a href="about.html">about</a>
-        </div>
-        
-      
-      </div>
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle"
+        onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <span class="mobile-menu-toggle__icon">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+        <span class="mobile-menu-toggle__close" aria-hidden="true">&times;</span>
+      </button>
     </nav>
   </header>
+
+  <!-- Full-screen mobile nav overlay -->
+  <div class="mobile-nav" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-nav__inner">
+      <div class="mobile-nav__top">
+        <span class="mobile-nav__label">Navigation / SXFE HXVEN.</span>
+        <button type="button" class="mobile-nav__close" onclick="toggleMobileMenu()" aria-label="Close menu">
+          <span class="mobile-nav__close-glyph">&times;</span> Close
+        </button>
+      </div>
+
+      <nav class="mobile-nav__list">
+        <a href="index.html" class="mobile-nav__item"><span class="mobile-nav__index">1</span>Home</a>
+        <a href="arts.html" class="mobile-nav__item"><span class="mobile-nav__index">2</span>Arts</a>
+        <a href="throwaways.html" class="mobile-nav__item"><span class="mobile-nav__index">3</span>Throwaways</a>
+        <a href="device.html" class="mobile-nav__item"><span class="mobile-nav__index">4</span>Gear</a>
+        <a href="about.html" class="mobile-nav__item"><span class="mobile-nav__index">5</span>About</a>
+      </nav>
+
+      <div class="mobile-nav__bottom">
+        <span>Digital Art / Semi-Realism</span>
+        <span>Jakarta, ID</span>
+      </div>
+    </div>
+  </div>
 
     <main>
     <div class="slideshow-container">
@@ -210,61 +249,13 @@
     </div>
   </div>
 
-  <script>
-    function toggleMobileMenu() {
-      const menuToggle = document.querySelector('.mobile-menu-toggle');
-      const mobileMenu = document.getElementById('mobileMenu');
-      
-      menuToggle.classList.toggle('active');
-      mobileMenu.classList.toggle('active');
-      
-      if (!mobileMenu.classList.contains('active')) {
-        const menuItems = mobileMenu.querySelectorAll('.mobile-menu-main a, .mobile-menu-icons a');
-        menuItems.forEach(item => {
-          item.style.animation = 'none';
-          setTimeout(() => {
-            item.style.animation = '';
-          }, 50);
-        });
-      }
-    }
-  </script>
-
-  
-
+  <script src="page-transition.js"></script>
+  <script src="nav-shared.js"></script>
+  <script src="lens-effect.js"></script>
   <script src="slideshow.js"></script>
   <script src="modal.js"></script>
-  <script src="layout-toggle.js"></script>
-
-  <footer>
-    <div class="footer-container">
-      <div class="footer-left">
-        <h3>SXHX.</h3>
-      </div>
-      
-      <div class="footer-center">
-        <a href="arts.html">arts</a>
-        <a href="throwaways.html">throwaways</a>
-        <a href="device.html">gear</a>
-        <a href="about.html">about</a>
-      </div>
-      
-      <div class="footer-right">
-          <a href="#"><i class="fab fa-behance"></i></a>
-        <a href="#"><i class="fab fa-instagram"></i></a>
-        <a href="https://open.spotify.com/album/40QTqOBBxCEIQlLNdSjFQB?si=gYroLrk4QjmZZ4KBBrTIIQ"><i class="fab fa-spotify"></i></a>
-         <a href="" target="_blank">
-    <i class="fas fa-envelope"></i>
-  </a>
-      </div>
-    </div>
-
-    <div class="footer-line"></div>
-
-    <div class="footer-bottom">
-      <p>© 2025 SXFE HXVEN. All rights reserved.</p>
-    </div>
-  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <script src="anime-enhancements.js"></script>
 
 </body>
 </html>

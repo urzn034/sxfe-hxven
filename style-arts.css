@@ -22,210 +22,22 @@ body {
   font-weight: bold;
   background: #edebdc;
   color: #000000;
+}
+
+/* overflow-x: hidden kept on <html> ONLY, not <body> — having it on
+   body breaks position:sticky on iOS Safari (this is what was making
+   the header stop sticking on mobile here). Same fix as style.css. */
+html {
+  width: 100%;
   overflow-x: hidden;
 }
 
-header {
-  background: #edebdc;
-  border-bottom: 0px solid #000000;
-  padding: 15px 0;
-}
+/* Navbar, mobile menu toggle, full-screen mobile nav, and
+   mobile logo styles now live in nav-shared.css so this page
+   matches the homepage's navbar look and behavior. */
 
-.nav-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 20px;
-      flex-wrap: wrap;
-      max-width: none;
-      margin: 0;
-    }
-    
-    .nav-left {
-      display: flex;
-      align-items: center;
-    }
-    
-    .nav-right {
-      display: flex;
-      gap: 40px;
-      align-items: center;
-    }
-    
-    .nav-right a:not(.logo) {
-      color: #000;
-      font-size: 19px;
-      font-weight: bold;
-      text-decoration: none;
-      position: relative;
-      transition: color 0.3s ease, transform 0.3s ease;
-    }
-    
-    .nav-right a:not(.logo):hover {
-      color: #000000;
-      transform: none;
-    }
-    
-    .nav-right a:not(.logo)::after {
-      content: "";
-      position: absolute;
-      width: 0;
-      height: 2px;
-      left: 0;
-      bottom: -4px;
-      background-color: #000;
-      transition: width 0.3s ease;
-    }
-    
-    .nav-right a:not(.logo):hover::after {
-      width: 100%;
-    }
-
-    .nav-center {
-      display: none;
-    }
-    
-    .nav-left .logo {
-      background: #edebdc;
-      color: #000000;
-      padding: 6px 18px;
-      font-weight: 900;
-      font-size: 40px;
-      border-radius: 0px;
-      transition: all 0.3s ease;
-      font-family: "Zalando Sans SemiExpanded", sans-serif;
-      text-decoration: none;
-    }
-
-    .nav-left .logo:hover {
-      background: #000000;
-      color: #edebdc;
-      transform: none;
-    }
-
-.mobile-menu-toggle {
+.nav-center {
   display: none;
-  flex-direction: column;
-  cursor: pointer;
-  padding: 5px;
-  font-family: "IBM Plex Mono", monospace;
-  background: transparent !important;
-  border: none;
-}
-
-.hamburger-line {
-  width: 25px;
-  height: 3px;
-  background-color: #000;
-  margin: 3px 0;
-  transition: 0.3s;
-  border-radius: 2px;
-}
-
-.mobile-menu-toggle.active .hamburger-line:nth-child(1) {
-  transform: rotate(45deg) translate(0, 0);
-  position: absolute;
-}
-
-.mobile-menu-toggle.active .hamburger-line:nth-child(2) {
-  opacity: 0;
-}
-
-.mobile-menu-toggle.active .hamburger-line:nth-child(3) {
-  transform: rotate(-45deg) translate(0, 0);
-  position: absolute;
-}
-
-.mobile-menu-toggle .hamburger-line,
-.mobile-menu-toggle.active .hamburger-line {
-  background-color: #000;
-}
-
-.mobile-menu {
-  display: none;
-  position: relative;   
-  top: 0;               
-  left: 0;
-  width: 100%;
-  background: #edebdc;
-  border-top: 1px solid #ddd;  
-  border-bottom: 1px solid #ddd;
-  z-index: 999;
-  padding: 20px;
-}
-
-header .nav-bar .mobile-menu.active {
-  display: block !important;
-  background-color: #edebdc !important;
-  background: #edebdc !important;
-}
-
-.mobile-menu-main {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin-bottom: 20px;
-  text-align: center;         
-  align-items: center;        
-}
-
-.mobile-menu-main a {
-  display: block;
-  padding: 15px 20px;
-  color: #000;
-  text-decoration: none;
-  font-size: 16px;
-  font-weight: 600;
-  border-bottom: 1px solid rgba(0,0,0,0.1);
-  transition: background-color 0.3s ease;
-  width: 100%;
-  max-width: 250px;
-}
-
-.mobile-menu-main a:hover {
-  background-color: rgba(0,0,0,0.05);
-}
-
-.mobile-menu-icons {
-  display: flex;
-  justify-content: space-around;
-  padding: 15px 0;
-  border-top: 1px solid rgba(0,0,0,0.1);
-}
-
-.mobile-menu-icons a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 50px;
-  height: 50px;
-  color: #000;
-  text-decoration: none;
-  font-size: 18px;
-  transition: all 0.3s ease;
-  border-radius: 50%;
-}
-
-.mobile-menu-icons a:hover {
-  background-color: rgba(0,0,0,0.1);
-  transform: scale(1.1);
-}
-
-.mobile-logo {
-  display: none;
-  font-size: 24px;
-  font-weight: 800;
-  color: #edebdc;
-  background: #000;
-  padding: 8px 16px;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  font-family: helvetica;
-}
-
-.mobile-logo:hover {
-  background: #333;
-  transform: scale(1.05);
 }
 
 .slideshow-container {
@@ -476,7 +288,7 @@ footer {
   max-width: 1200px;
   margin: 0 auto 40px;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 20px;
 }
@@ -490,24 +302,6 @@ footer {
   background: #fff;
   display: inline-block;
   padding: 6px 12px;
-}
-
-.footer-center {
-  text-align: center;
-}
-
-.footer-center a {
-  margin: 0 18px;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 500;
-  color: #aaa;
-  transition: color 0.3s ease;
-  font-family: "IBM Plex Mono", monospace;
-}
-
-.footer-center a:hover {
-  color: #fff;
 }
 
 .footer-right {
@@ -579,13 +373,7 @@ footer {
 }
 
 @media (max-width: 768px) {
-  .nav-bar {
-    justify-content: space-between;
-    padding: 0 20px;
-    background: #edebdc !important;
-  }
-
-  .nav-left, .nav-right, .nav-center {
+  .nav-center {
     display: none;
   }
 
@@ -607,17 +395,7 @@ footer {
     font-family: "Zalando Sans SemiExpanded", sans-serif;
   }
 
-  .mobile-logo {
-    display: block;
-    font-family: "Zalando Sans SemiExpanded", sans-serif; 
-  }
-
-  .mobile-menu-toggle {
-    display: flex;
-    z-index: 1001;
-  }
-
-  html, body {
+  html {
     width: 100%;
     overflow-x: hidden;       
   }
@@ -666,7 +444,7 @@ footer {
     gap: 30px;
   }
 
-  .footer-left, .footer-center, .footer-right {
+  .footer-left, .footer-right {
     text-align: center;
   }
 
@@ -683,18 +461,6 @@ footer {
 }
 
 @media (max-width: 480px) {
-  .nav-bar {
-    padding: 15px 20px;
-  }
-
-  .mobile-logo {
-    font-size: 20px;
-  }
-
-  .hamburger-line {
-    width: 22px;
-  }
-
   .gallery-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 15px;

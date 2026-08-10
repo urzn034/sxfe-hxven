@@ -66,17 +66,28 @@ body {
 
 
     header {
-      border-bottom: none;
-      padding: 15px 0;
+      border-bottom: 1px solid transparent;
+      padding: 22px 0;
       background: #edebdc;
-      position: relative;
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      transition: padding 0.35s ease, border-color 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    header.is-scrolled {
+      padding: 13px 0;
+      border-bottom-color: rgba(10, 10, 10, 0.12);
+      background: rgba(237, 235, 220, 0.94);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
     }
     
     .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 20px;
+      padding: 0 40px;
       flex-wrap: wrap;
       max-width: none;
       margin: 0;
@@ -89,37 +100,76 @@ body {
     
     .nav-right {
       display: flex;
-      gap: 40px;
+      gap: 6px;
       align-items: center;
     }
     
     .nav-right a:not(.logo) {
-      color: #000;
-      font-size: 19px;
-      font-weight: bold;
+      color: #0a0a0a;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       text-decoration: none;
       position: relative;
-      transition: color 0.3s ease, transform 0.3s ease;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: rgba(10, 10, 10, 0);
+      transform: scale(1);
+      transition: background-color 0.3s ease, border-color 0.3s ease,
+        box-shadow 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    
+
     .nav-right a:not(.logo):hover {
-      color: #000000;
-      transform: none;
+      background: rgba(10, 10, 10, 0.06);
+      border-color: rgba(10, 10, 10, 0.14);
+      box-shadow: 0 4px 14px rgba(10, 10, 10, 0.07);
+      transform: scale(1.04);
     }
-    
-    .nav-right a:not(.logo)::after {
-      content: "";
-      position: absolute;
-      width: 0;
-      height: 2px;
-      left: 0;
-      bottom: -4px;
-      background-color: #000;
-      transition: width 0.3s ease;
+
+    .nav-right a:not(.logo):active {
+      transform: scale(0.96);
+      transition-duration: 0.12s;
     }
-    
-    .nav-right a:not(.logo):hover::after {
-      width: 100%;
+
+    .nav-clock {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-left: 6px;
+      padding-left: 30px;
+      border-left: 1px solid rgba(10, 10, 10, 0.18);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(10, 10, 10, 0.62);
+      white-space: nowrap;
+    }
+
+    .nav-clock__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #21c7c2;
+      flex-shrink: 0;
+      animation: nav-clock-pulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes nav-clock-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(33, 199, 194, 0.45); }
+      50% { box-shadow: 0 0 0 5px rgba(33, 199, 194, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-clock__dot { animation: none; }
+    }
+
+    @media (max-width: 1120px) {
+      .nav-clock { display: none; }
     }
 
     .nav-center {
@@ -127,123 +177,255 @@ body {
     }
     
     .nav-left .logo {
-      background: #edebdc;
-      color: #000000;
-      padding: 6px 18px;
+      background: transparent;
+      color: #0a0a0a;
+      padding: 6px 10px;
+      margin-left: -10px;
       font-weight: 900;
-      font-size: 40px;
-      border-radius: 0px;
-      transition: all 0.3s ease;
+      font-size: 32px;
+      border-radius: 12px;
+      transition: background-color 0.3s ease, color 0.3s ease,
+        transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       font-family: "Zalando Sans SemiExpanded", sans-serif;
       text-decoration: none;
     }
 
     .nav-left .logo:hover {
-      background: #000000;
-      color: #edebdc;
-      transform: none;
+      background: rgba(10, 10, 10, 0.06);
+      color: #0a0a0a;
+      transform: scale(1.02);
     }
 
     .mobile-menu-toggle {
       display: none;
+      position: fixed;
+      top: 16px;
+      right: 16px;
       flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 1px solid rgba(10, 10, 10, 0.12);
+      border-radius: 14px;
+      background: rgba(237, 235, 220, 0.9);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
       cursor: pointer;
-      padding: 5px;
-      font-family: "IBM Plex Mono", monospace;
+      z-index: 1200;
+      transition: background-color 0.3s ease, border-color 0.3s ease,
+        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mobile-menu-toggle:hover {
+      background: rgba(237, 235, 220, 1);
+    }
+
+    .mobile-menu-toggle:active {
+      transform: scale(0.92);
+    }
+
+    /* menu open -> dark, floating over the dark overlay */
+    .mobile-menu-toggle.active {
+      background: rgba(10, 10, 10, 0.85);
+      border-color: rgba(237, 235, 220, 0.25);
+    }
+
+    .mobile-menu-toggle__icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
     .hamburger-line {
-      width: 25px;
-      height: 3px;
-      background-color: #000;
+      display: block;
+      width: 22px;
+      height: 2.5px;
+      background-color: #0a0a0a;
       margin: 3px 0;
-      transition: 0.3s;
       border-radius: 2px;
     }
 
-    .mobile-menu-toggle.active .hamburger-line:nth-child(1) {
-  transform: rotate(45deg) translate(0, 0);
-  position: absolute;
-}
-
-.mobile-menu-toggle.active .hamburger-line:nth-child(2) {
-  opacity: 0;
-}
-
-.mobile-menu-toggle.active .hamburger-line:nth-child(3) {
-  transform: rotate(-45deg) translate(0, 0);
-  position: absolute;
-}
-
-    .mobile-menu {
-  display: none;
-  position: relative;   
-  top: 0;               
-  left: 0;
-  width: 100%;
-  background: #edebdc;
-  border-top: 1px solid #ddd;  
-  border-bottom: 1px solid #ddd;
-  z-index: 999;
-  padding: 20px;
-}
-
-
-
-    .mobile-menu.active {
-      display: block;
-    }
-
-    .mobile-menu-main {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin-bottom: 20px;
-  text-align: center;         
-  align-items: center;        
-}
-
-    .mobile-menu-main a {
-  display: block;
-  padding: 15px 20px;
-  color: #000;
-  text-decoration: none;
-  font-size: 16px;
-  font-weight: 600;  
-  border-bottom: 1px solid rgba(0,0,0,0.1);
-  transition: background-color 0.3s ease;
-  width: 100%;
-  max-width: 250px;
-}
-
-
-    .mobile-menu-main a:hover {
-      background-color: rgba(0,0,0,0.05);
-    }
-
-    .mobile-menu-icons {
-      display: flex;
-      justify-content: space-around;
-      padding: 15px 0;
-      border-top: 1px solid rgba(0,0,0,0.1);
-    }
-
-    .mobile-menu-icons a {
-      display: flex;
+    .mobile-menu-toggle__close {
+      display: none;
       align-items: center;
       justify-content: center;
-      width: 50px;
-      height: 50px;
-      color: #000;
-      text-decoration: none;
-      font-size: 18px;
-      transition: all 0.3s ease;
-      border-radius: 50%;
+      width: 100%;
+      height: 100%;
+      font-size: 26px;
+      line-height: 1;
+      color: #edebdc;
     }
 
-    .mobile-menu-icons a:hover {
-      background-color: rgba(0,0,0,0.1);
-      transform: scale(1.1);
+    /* swap icon: hamburger -> centered "x" glyph. Text-glyph, not
+       rotated bars, so it's guaranteed symmetric at any size. */
+    .mobile-menu-toggle.active .mobile-menu-toggle__icon {
+      display: none;
+    }
+
+    .mobile-menu-toggle.active .mobile-menu-toggle__close {
+      display: flex;
+    }
+
+    /* =========================================================
+       FULL-SCREEN MOBILE NAV OVERLAY
+    ========================================================= */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: #0a0a0a;
+      color: #edebdc;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      /* stop mobile browsers auto-boosting font-size inside narrow
+         text blocks — that inflation is what wrapped THROWAWAYS onto
+         two lines on real phones even though our CSS size was fine. */
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    .mobile-nav.active {
+      display: block;
+      opacity: 1;
+    }
+
+    .mobile-nav__inner {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 90px 26px 40px;
+      box-sizing: border-box;
+    }
+
+    .mobile-nav__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .mobile-nav__label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(237, 235, 220, 0.5);
+    }
+
+    .mobile-nav__close {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: 1px solid rgba(237, 235, 220, 0.25);
+      border-radius: 999px;
+      padding: 8px 14px;
+      color: #edebdc;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .mobile-nav__close:hover {
+      background: rgba(237, 235, 220, 0.1);
+      border-color: rgba(237, 235, 220, 0.5);
+    }
+
+    .mobile-nav__close-glyph {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .mobile-nav__list {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-top: 34px;
+      flex: 1;
+    }
+
+    .mobile-nav__item {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 16px 2px;
+      border-bottom: 1px solid rgba(237, 235, 220, 0.14);
+      color: #edebdc;
+      text-decoration: none;
+      font-family: "Zalando Sans SemiExpanded", sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: clamp(26px, 8.5vw, 44px);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: color 0.25s ease, padding-left 0.3s ease;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .mobile-nav.active .mobile-nav__item {
+      animation: mobile-nav-item-in 0.5s ease forwards;
+    }
+
+    .mobile-nav.active .mobile-nav__item:nth-child(1) { animation-delay: 0.06s; }
+    .mobile-nav.active .mobile-nav__item:nth-child(2) { animation-delay: 0.11s; }
+    .mobile-nav.active .mobile-nav__item:nth-child(3) { animation-delay: 0.16s; }
+    .mobile-nav.active .mobile-nav__item:nth-child(4) { animation-delay: 0.21s; }
+    .mobile-nav.active .mobile-nav__item:nth-child(5) { animation-delay: 0.26s; }
+
+    @keyframes mobile-nav-item-in {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .mobile-nav__item:active {
+      padding-left: 10px;
+      color: #ff3b5c;
+    }
+
+    .mobile-nav__index {
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 700;
+      font-size: 13px;
+      color: #ff3b5c;
+    }
+
+    .mobile-nav__bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(237, 235, 220, 0.14);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(237, 235, 220, 0.55);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mobile-nav__item {
+        opacity: 1;
+        transform: none;
+        animation: none !important;
+      }
     }
 
     .mobile-logo {
@@ -302,6 +484,54 @@ body {
     transform: scale(1.1);
   }
 
+  /* ---- Back to top ---- */
+  .back-to-top {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(237,235,220,0.25);
+    background: rgba(10,10,10,0.85);
+    color: #edebdc;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px) scale(0.9);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+    backdrop-filter: blur(10px) saturate(160%);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+    transition: opacity 0.3s ease, visibility 0.3s ease,
+      background-color 0.3s ease,
+      transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  .back-to-top:hover {
+    background: rgba(10,10,10,0.95);
+    transform: translateY(-2px) scale(1.06);
+  }
+
+  .back-to-top:active {
+    transform: scale(0.92);
+    transition-duration: 0.12s;
+  }
+
+  @media (max-width: 480px) {
+    .back-to-top { left: 14px; bottom: 14px; width: 42px; height: 42px; font-size: 14px; }
+  }
+
 
   .spotify-popup {
     position: fixed;
@@ -312,8 +542,7 @@ body {
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.3);
     display: none;
-    animation: slideUp 0.4s ease;
-    z-index: 999;
+    animation: slideUp 0.4s ease;    z-index: 999;
   }
 
   @keyframes slideUp {
@@ -354,7 +583,9 @@ body {
     text-align: center;
   }
 
-  .footer-center a {
+  .footer-center a,
+  .footer-center a:link,
+  .footer-center a:visited {
     margin: 0 18px;
     text-decoration: none;
     font-size: 15px;
@@ -364,7 +595,8 @@ body {
     font-family: "IBM Plex Mono", monospace;
   }
 
-  .footer-center a:hover {
+  .footer-center a:hover,
+  .footer-center a:active {
     color: #fff;
   }
 
@@ -372,14 +604,17 @@ body {
     text-align: right;
   }
 
-  .footer-right a {
+  .footer-right a,
+  .footer-right a:link,
+  .footer-right a:visited {
     margin-left: 15px;
     font-size: 20px;
     color: #777;
     transition: color 0.3s ease, transform 0.2s ease;
   }
 
-  .footer-right a:hover {
+  .footer-right a:hover,
+  .footer-right a:active {
     color: #fff;
     transform: scale(1.15);
   }
@@ -411,6 +646,10 @@ body {
   }
 
   @media (max-width: 768px) {
+    header {
+      padding: 15px 0;
+    }
+
     .nav-bar {
       justify-content: space-between;
       padding: 0 20px;
@@ -433,11 +672,13 @@ body {
       display: none;
     }
 
-    
-  html, body {
-    width: 100%;
-    overflow-x: hidden;       
-  }
+    /* overflow-x: hidden is intentionally kept on <html> ONLY, not <body>.
+       Having it on body too breaks position:sticky on iOS Safari, which
+       was why the header stopped sticking on mobile. */
+    html {
+      width: 100%;
+      overflow-x: hidden;
+    }
 
     .dashboard {
       padding: 60px 20px;
@@ -479,7 +720,7 @@ body {
 
   @media (max-width: 480px) {
     .nav-bar {
-      padding: 15px 20px;
+      padding: 0 20px;
     }
 
     .mobile-logo {

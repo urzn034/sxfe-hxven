@@ -12,270 +12,125 @@
       to { opacity: 1; }
     }
 
-    header {
-      border-bottom: none;
-      padding: 15px 0;
-      background: #edebdc;
-      position: relative;
-    }
-    
-     .nav-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 20px;
-      flex-wrap: wrap;
-      max-width: none;
-      margin: 0;
-    }
-    
-    .nav-left {
-      display: flex;
-      align-items: center;
-    }
-    
-    .nav-right {
-      display: flex;
-      gap: 40px;
-      align-items: center;
-    }
-    
-    .nav-right a:not(.logo) {
-      color: #000;
-      font-size: 18px;
-      font-weight: bold;
-      text-decoration: none;
-      position: relative;
-      transition: color 0.3s ease, transform 0.3s ease;
-    }
-    
-    .nav-right a:not(.logo):hover {
-      color: #000000;
-      transform: none;
-    }
-    
-    .nav-right a:not(.logo)::after {
-      content: "";
-      position: absolute;
-      width: 0;
-      height: 2px;
-      left: 0;
-      bottom: -4px;
-      background-color: #000;
-      transition: width 0.3s ease;
-    }
-    
-    .nav-right a:not(.logo):hover::after {
-      width: 100%;
-    }
+    /* Navbar, mobile menu toggle, full-screen mobile nav, and
+       mobile logo styles now live in nav-shared.css so this page
+       matches the homepage's navbar look and behavior. */
 
     .nav-center {
       display: none;
-    }
-    
-    .nav-left .logo {
-      background: #edebdc;
-      color: #000000;
-      padding: 6px 18px;
-      font-weight: 900;
-      font-size: 40px;
-      border-radius: 0px;
-      transition: all 0.3s ease;
-      font-family: "Zalando Sans SemiExpanded", sans-serif;
-      text-decoration: none;
-    }
-
-    .nav-left .logo:hover {
-      background: #000000;
-      color: #edebdc;
-      transform: none;
-    }
-
-    .mobile-menu-toggle {
-      display: none;
-      flex-direction: column;
-      cursor: pointer;
-      padding: 5px;
-      font-family: "IBM Plex Mono", monospace;
-    }
-
-    .hamburger-line {
-      width: 25px;
-      height: 3px;
-      background-color: #000;
-      margin: 3px 0;
-      transition: 0.3s;
-      border-radius: 2px;
-    }
-    .mobile-menu-toggle.active .hamburger-line:nth-child(1) {
-      transform: rotate(45deg) translate(6px, 6px);
-    }
-
-    .mobile-menu-toggle.active .hamburger-line:nth-child(2) {
-      opacity: 0;
-    }
-
-    .mobile-menu-toggle.active .hamburger-line:nth-child(3) {
-      transform: rotate(-45deg) translate(6px, -6px);
-    }
-
-    .mobile-menu {
-      display: none;
-      position: relative;   
-      top: 0;               
-      left: 0;
-      width: 100%;
-      background: #edebdc;
-      border-top: 1px solid #ddd;  
-      border-bottom: 1px solid #ddd;
-      z-index: 999;
-      padding: 20px;
-    }
-
-    .mobile-menu.active {
-      display: block;
-    }
-
-    .mobile-menu-main {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      margin-bottom: 20px;
-      text-align: center;         
-      align-items: center;        
-    }
-
-    .mobile-menu-main a {
-      display: block;
-      padding: 15px 20px;
-      color: #000;
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: 600;
-      border-bottom: 1px solid rgba(0,0,0,0.1);
-      transition: background-color 0.3s ease;
-      width: 100%;
-      max-width: 250px;
-    }
-
-    .mobile-menu-main a:hover {
-      background-color: rgba(0,0,0,0.05);
-    }
-
-    .mobile-logo {
-      display: none;
-      font-size: 24px;
-      font-weight: 800;
-      color: #edebdc;
-      background: #000;
-      padding: 8px 16px;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      font-family: "Zalando Sans SemiExpanded", sans-serif;
-    }
-
-    .mobile-logo:hover {
-      background: #333;
-      transform: scale(1.05);
     }
 
     .main-content {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 60px 20px;
-      min-height: calc(100vh - 300px);
+      padding: 60px 20px 100px;
+      min-height: 60vh;
     }
 
     .gear-header {
-      margin-bottom: 40px;
+      margin-bottom: 48px;
+    }
+
+    .gear-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0a0a0a;
+      margin-bottom: 18px;
+    }
+
+    .gear-eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: #0a0a0a;
+      display: inline-block;
+      flex-shrink: 0;
     }
 
     .gear-header h1 {
-      font-size: 46px;
+      font-size: clamp(40px, 6vw, 64px);
       font-weight: 900;
       color: #000;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      line-height: 1;
       margin: 0 0 20px 0;
       font-family: "Zalando Sans SemiExpanded", sans-serif;
     }
 
     .gear-description {
+      font-family: "IBM Plex Mono", monospace;
       font-size: 14px;
-      color: #333;
-      line-height: 1.4;
-      margin-bottom: 40px;
-      max-width: 90%;
-      text-align: justify;
-      
+      color: rgba(10,10,10,0.62);
+      line-height: 1.7;
+      margin-bottom: 0;
+      max-width: 62ch;
     }
 
     .category-filters {
       display: flex;
-      gap: 0;
-      margin-bottom: 50px;
-      background: #fff;
-      border-radius: 8px;
-      padding: 4px;
-      box-shadow: none;
-      width: fit-content;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin: 44px 0 8px;
+      padding: 0 0 20px;
+      border-bottom: 1px solid rgba(10,10,10,0.15);
     }
 
     .filter-btn {
-      padding: 12px 20px;
-      background: transparent;
+      padding: 0 0 4px;
+      background: none;
       border: none;
-      font-size: 14px;
-      font-weight: 600;
-      color: #666;
+      border-bottom: 2px solid transparent;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(10,10,10,0.45);
       cursor: pointer;
-      transition: all 0.3s ease;
-      border-radius: 6px;
+      transition: color 0.2s ease, border-color 0.2s ease;
       font-family: "IBM Plex Mono", monospace;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .filter-btn.active {
-      background: #000;
-      color: #fff;
+      color: #0a0a0a;
+      border-bottom-color: #0a0a0a;
     }
 
     .filter-btn:hover:not(.active) {
-      background: rgba(0,0,0,0.05);
-      color: #000;
+      color: #0a0a0a;
     }
 
-      .gear-grid {
+    /* ---- Gear grid: flat, simple, marketplace-style ---- */
+    .gear-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 30px;
-      align-items: stretch;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 40px 28px;
+      margin-top: 44px;
     }
 
     .gear-card {
       display: flex;
       flex-direction: column;
-      background: #fff;
-      border-radius: 12px;
-      padding: 24px;
+      background: none;
+      border: none;
+      border-radius: 0;
+      padding: 0;
       box-shadow: none;
-      border: 1px solid rgba(0,0,0,0.05);
-    }
-
-    .gear-description-card {
-      flex-grow: 1; 
-    }
-
-    .buy-button {
-      margin-top: auto; 
     }
 
     .gear-image {
       width: 100%;
-      height: 200px;
-      background: #f8f8f8;
-      border-radius: 8px;
-      margin-bottom: 20px;
+      aspect-ratio: 1 / 1;
+      background: rgba(10,10,10,0.03);
+      border: 1px solid rgba(10,10,10,0.08);
+      border-radius: 4px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -286,68 +141,85 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      padding: 14px;
+      box-sizing: border-box;
+    }
+
+    .gear-info {
+      min-width: 0;
     }
 
     .gear-brand {
-      font-size: 12px;
-      color: #666;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: rgba(10,10,10,0.5);
       text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
-      font-weight: 600;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+      font-weight: 700;
     }
 
     .gear-name {
-      font-size: 20px;
+      font-size: 16px;
       font-weight: 700;
+      font-style: normal;
       color: #000;
-      margin-bottom: 12px;
+      margin-bottom: 6px;
       line-height: 1.3;
       font-family: "Zalando Sans SemiExpanded", sans-serif;
     }
 
     .gear-description-card {
-      font-size: 14px;
-      color: #666;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12.5px;
+      color: rgba(10,10,10,0.6);
       line-height: 1.5;
-      margin-bottom: 20px;
+      margin: 0 0 10px;
     }
 
     .gear-status {
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.08em;
+      color: #b8863f;
     }
 
-    
-
     .status-recommended {
-      background: #e8f5e8;
-      color: #2d7d2d;
+      color: #b8863f;
     }
 
     .buy-button {
-      width: 100%;
-      padding: 12px 16px;
-      margin-top: 16px;
-      background: transparent;
-      border: 2px solid #000;
-      color: #000;
-      font-weight: 600;
-      border-radius: 8px;
+      width: auto;
+      margin-top: auto;
+      align-self: flex-start;
+      padding: 0;
+      background: none;
+      border: none;
+      color: #0a0a0a;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.3s ease;
       font-family: "IBM Plex Mono", monospace;
-      font-size: 14px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border-bottom: 1px solid rgba(10,10,10,0.35);
+      padding-bottom: 2px;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
     }
 
     .buy-button:hover {
-      background: #000;
-      color: #fff;
+      background: none;
+      color: #0a0a0a;
+      border-color: #0a0a0a;
+    }
+
+    .buy-button i {
+      display: none;
     }
 
     footer {
@@ -430,23 +302,6 @@
     }
 
     @media (max-width: 768px) {
-      .nav-bar {
-        justify-content: space-between;
-        padding: 0 20px;
-      }
-
-      .nav-left, .nav-right {
-        display: none;
-      }
-
-      .mobile-logo {
-        display: block;
-      }
-
-      .mobile-menu-toggle {
-        display: flex;
-      }
-
       .main-content {
         padding: 40px 15px;
       }
@@ -455,20 +310,19 @@
         font-size: 30px;
       }
  .category-filters {
-    flex-wrap: wrap;
-    justify-content: center; 
-    gap: 8px; 
+    gap: 18px;
     width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
   }
 
   .filter-btn {
-    flex: 1 1 45%; 
-    text-align: center;
-    min-width: 120px; 
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
       .gear-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px 16px;
       }
 
       .footer-container {

@@ -1,0 +1,1221 @@
+/* =========================================================
+   HOME PAGE — scoped styles
+   Semua rule di file ini di-namespace di bawah .home-main
+   supaya TIDAK menyentuh navbar/footer/halaman lain.
+   Warna & font mengikuti identitas existing:
+   - bg cream  : #edebdc
+   - ink black : #0a0a0a
+   - display   : "Zalando Sans SemiExpanded"
+   - mono/body : "IBM Plex Mono"
+========================================================= */
+
+/* =========================================================
+   CUSTOM CURSOR
+   Only enabled by JS on fine-pointer / hover-capable devices
+   (desktop). Touch devices keep the native cursor untouched.
+========================================================= */
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  background: #0a0a0a;
+}
+
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(10, 10, 10, 0.55);
+  transition: opacity 0.25s ease, width 0.25s ease, height 0.25s ease,
+    background-color 0.25s ease, border-color 0.25s ease;
+}
+
+body.has-custom-cursor .cursor-dot,
+body.has-custom-cursor .cursor-ring {
+  opacity: 1;
+}
+
+body.has-custom-cursor.is-hovering .cursor-dot {
+  opacity: 0;
+}
+
+body.has-custom-cursor.is-hovering .cursor-ring {
+  width: 64px;
+  height: 64px;
+  background: rgba(10, 10, 10, 0.06);
+  border-color: #0a0a0a;
+}
+
+body.has-custom-cursor.is-hovering-dark .cursor-ring {
+  border-color: #edebdc;
+  background: rgba(237, 235, 220, 0.12);
+}
+
+/* hide native cursor site-wide only once the custom one is active */
+body.has-custom-cursor,
+body.has-custom-cursor a,
+body.has-custom-cursor button,
+body.has-custom-cursor [onclick] {
+  cursor: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
+
+.home-main {
+  background: #edebdc;
+  color: #0a0a0a;
+  overflow-x: hidden;
+}
+
+.home-main * {
+  box-sizing: border-box;
+}
+
+.home-main section {
+  position: relative;
+  width: 100%;
+}
+
+.home-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+}
+
+.home-label::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #0a0a0a;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  text-decoration: none;
+  border: 1px solid rgba(10,10,10,0.35);
+  border-radius: 999px;
+  padding: 9px 16px;
+  background: rgba(237,235,220,0);
+  backdrop-filter: blur(0px) saturate(100%);
+  -webkit-backdrop-filter: blur(0px) saturate(100%);
+  box-shadow: 0 0 0 rgba(10,10,10,0);
+  transform: scale(1);
+  transition: background-color 0.35s ease, border-color 0.35s ease,
+    box-shadow 0.35s ease, backdrop-filter 0.35s ease,
+    -webkit-backdrop-filter 0.35s ease,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.home-link:hover {
+  border-color: rgba(10,10,10,0.5);
+  background: rgba(237,235,220,0.55);
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  box-shadow: 0 8px 20px rgba(10,10,10,0.10), inset 0 1px 0 rgba(255,255,255,0.5);
+  transform: scale(1.045);
+}
+
+.home-link:active {
+  transform: scale(0.96);
+  transition-duration: 0.12s;
+}
+
+/* scroll-reveal base state — GSAP animates these via inline styles.
+   No CSS transition here on purpose: avoids double-animating the
+   same properties (CSS transition + GSAP tween fighting each other).
+   If JS/GSAP never runs, .is-visible below still restores visibility. */
+.home-main [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.home-main [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-main [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =========================================================
+   SECTION ROADMAP (scrollspy) — floating pill bar, fixed to
+   the bottom-center of the viewport. Not the main navbar: this
+   tracks which section of the one-pager is currently in view
+   and lets you jump to any of them. JS in home.js toggles
+   .is-active per dot on scroll and drives the fill width of
+   .roadmap__track as a 0-100% progress read of the whole page.
+
+   Backdrop-blur pill (instead of bare text on the page) so it
+   stays legible no matter what's behind it — busy artwork,
+   photos, plain background — without needing separate light/
+   dark variants.
+========================================================= */
+.roadmap {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  padding: 11px 24px;
+  border-radius: 999px;
+  background: rgba(237,235,220,0.72);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(10,10,10,0.14);
+  box-shadow: 0 10px 30px rgba(10,10,10,0.10);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease,
+    opacity 0.35s ease, transform 0.35s ease;
+}
+
+.roadmap__track {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+  background: rgba(10,10,10,0.16);
+}
+
+.roadmap__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0%;
+  background: #0a0a0a;
+  transition: width 0.15s linear;
+}
+
+.roadmap__list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.roadmap__item { display: flex; }
+
+.roadmap__dot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(10,10,10,0.3);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.roadmap__dot:hover { background: rgba(10,10,10,0.55); }
+
+.roadmap__dot.is-active {
+  background: #0a0a0a;
+  transform: scale(1.4);
+}
+
+.roadmap__label {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translate(-50%, -6px);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.roadmap__dot:hover .roadmap__label,
+.roadmap__dot.is-active .roadmap__label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.roadmap__dot.is-active .roadmap__label { pointer-events: auto; }
+
+/* sections with a dark background (currently just Contact) flip the
+   pill to a light-on-dark variant, toggled via JS, so it stays legible
+   instead of blending into the section behind it. */
+.roadmap.roadmap--hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(14px);
+  pointer-events: none;
+}
+  background: rgba(10,10,10,0.6);
+  border-color: rgba(237,235,220,0.2);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+.roadmap--on-dark .roadmap__track { background: rgba(237,235,220,0.25); }
+.roadmap--on-dark .roadmap__fill { background: #edebdc; }
+.roadmap--on-dark .roadmap__dot { background: rgba(237,235,220,0.35); }
+.roadmap--on-dark .roadmap__dot:hover { background: rgba(237,235,220,0.65); }
+.roadmap--on-dark .roadmap__dot.is-active { background: #edebdc; }
+.roadmap--on-dark .roadmap__label { color: #edebdc; }
+
+@media (max-width: 1024px) {
+  .roadmap { bottom: 20px; gap: 0; padding: 9px 18px; }
+  .roadmap__list { gap: 26px; }
+}
+
+@media (max-width: 560px) {
+  /* keep the pill small; only the active section's label shows,
+     floating above its dot, so the bar never gets crowded. */
+  .roadmap { bottom: 14px; padding: 8px 16px; }
+  .roadmap__list { gap: 20px; }
+  .roadmap__dot { width: 6px; height: 6px; }
+  .roadmap__label { font-size: 9px; }
+}
+
+/* =========================================================
+   1. HERO
+========================================================= */
+
+.home-hero {
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 40px 90px;   /* was: 100px 40px 90px — cuma angka pertama yg diturunin */
+}
+
+.home-hero__frame {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   LENS DISTORTION (see lens-effect.js)
+   A small circle that follows the cursor and applies a
+   native backdrop-filter (SVG feDisplacementMap + RGB
+   channel split) to whatever's actually behind it — no
+   screenshot, no WebGL, just the browser's own compositor.
+   Width/height are set inline per instance (hero vs. cards
+   use different sizes) — this rule only covers the shared
+   look/behavior.
+========================================================= */
+.lens-glass {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  backdrop-filter: url(#lensDistortionFilter);
+  -webkit-backdrop-filter: url(#lensDistortionFilter);
+  will-change: transform, opacity;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .lens-glass { display: none; }
+}
+
+/* on narrow viewports the lens-glass circle can drift over the
+   meta/tagline text (esp. in resized desktop/dev-tool previews
+   where hover:hover still reports true) — kill it outright below
+   tablet width so it never overlaps small-screen layout. */
+@media (max-width: 768px) {
+  .lens-glass { display: none !important; }
+}
+
+/* corner registration marks — editorial detail, no images needed */
+.home-hero__frame::before,
+.home-hero__frame::after,
+.home-hero__meta::after,
+.home-hero__scroll::before {
+  content: "";
+}
+
+.home-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: #0a0a0a;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.home-corner--tl { top: -40px; left: -10px; border-top: 1.5px solid; border-left: 1.5px solid; }
+.home-corner--br { bottom: -40px; right: -10px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+.home-hero__meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+
+.home-hero__layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.85fr 1.35fr;
+  align-items: center;       /* was: stretch */
+  gap: 40px;
+}
+
+.home-hero__image-outer {
+  position: relative;
+  order: 2;
+  justify-self: end;
+  width: 100%;
+}
+
+.home-hero__image-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: min(78vh, 820px);   /* was: min(58vh, 640px) */
+  overflow: hidden;
+  background: transparent;
+}
+.home-hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;      /* was: cover — ini yang motong gambar */
+  object-position: center;  /* was: center top */
+  will-change: transform;
+  transform: translate3d(0,0,0);  /* buang scale(1.05), gak perlu lagi */
+}
+
+.home-hero__title-col {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-hero__title {
+  margin: 0;
+  font-family: "Zalando Sans SemiExpanded", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(42px, 6.4vw, 92px);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+
+.home-hero__cta {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.home-hero__cta-link i {
+  font-size: 12px;
+  margin-right: 2px;
+}
+
+.home-hero__cta-note {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: rgba(10,10,10,0.55);
+}
+
+@media (max-width: 560px) {
+  .home-hero__cta-note { display: none; }
+}
+
+.home-hero__title span {
+  display: block;
+}
+
+
+.home-hero__title span.is-glitch {
+  animation: home-glitch-in 0.85s steps(2, end) 0.75s both;
+}
+
+@keyframes home-glitch-in {
+  0%   { text-shadow: -3px 0 #ff3b5c,  3px 0 #21c7c2; opacity: 0; transform: translate3d(0,0,0); }
+  20%  { text-shadow:  4px 0 #ff3b5c, -4px 0 #21c7c2; opacity: 1; transform: translate3d(-2px,0,0); }
+  40%  { text-shadow: -2px 0 #ff3b5c,  2px 0 #21c7c2; transform: translate3d(2px,0,0); }
+  60%  { text-shadow:  3px 0 #ff3b5c, -3px 0 #21c7c2; transform: translate3d(-1px,0,0); }
+  80%  { text-shadow: -1px 0 #ff3b5c,  1px 0 #21c7c2; transform: translate3d(1px,0,0); }
+  100% { text-shadow: none; transform: translate3d(0,0,0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__title span.is-glitch { animation: none; }
+}
+
+.home-hero__ticker {
+  margin-top: 52px;
+  overflow: hidden;
+  border-top: 1px solid rgba(10,10,10,0.15);
+  border-bottom: 1px solid rgba(10,10,10,0.15);
+  padding: 13px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.home-hero__ticker-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+  font-family: "Zalando Sans SemiExpanded", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  /* animation is applied via JS once the true pixel width of one
+     group is known — see home.js. Falls back to paused/static if
+     JS never runs, so content is never invisible. */
+  animation: none;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.home-hero__ticker-group {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding-right: 26px;
+  flex-shrink: 0;
+}
+
+.home-hero__ticker-dot {
+  font-size: 9px;
+  color: #ff3b5c;
+}
+
+@keyframes home-ticker {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(var(--ticker-shift, -50%), 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__ticker-track { animation: none !important; }
+}
+
+.home-hero__scroll {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-hero__scroll-line {
+  width: 60px;
+  height: 1px;
+  background: #0a0a0a;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-hero__scroll-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0a0a0a;
+  transform: translateX(-100%);
+  animation: home-scroll-line 2.2s ease-in-out infinite;
+}
+
+@keyframes home-scroll-line {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(0); }
+  100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__scroll-line::after { animation: none; transform: translateX(0); }
+}
+
+/* =========================================================
+   2. ABOUT
+========================================================= */
+
+.home-about {
+  padding: 160px 40px;
+}
+
+.home-about__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.home-about__grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.home-about__headline {
+  margin: 0;
+  font-family: "Zalando Sans SemiExpanded", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(34px, 4.6vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.home-about__body {
+  padding-top: 12px;
+  max-width: 560px;
+  margin-left: auto;
+}
+
+.home-about__body p {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 15px;
+  line-height: 1.75;
+  font-weight: 400;
+  margin: 0 0 22px;
+  color: rgba(10,10,10,0.88);
+}
+
+.home-about__body .home-link {
+  margin-top: 8px;
+}
+
+/* =========================================================
+   3. WORK / ART PREVIEW
+========================================================= */
+
+.home-work {
+  padding: 100px 40px 160px;
+}
+
+.home-work__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.home-work__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-bottom: 52px;
+}
+
+.home-work__headline {
+  margin: 20px 0 0;
+  font-family: "Zalando Sans SemiExpanded", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(34px, 4.6vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.home-work__intro {
+  max-width: 340px;
+  margin: 0;
+  padding-bottom: 8px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: rgba(10,10,10,0.7);
+}
+
+.home-work__row {
+  display: flex;
+  gap: 24px;
+  height: clamp(300px, 32vw, 460px);
+}
+
+.home-work__row + .home-work__row {
+  margin-top: 24px;
+}
+
+.home-work__row--b {
+  height: clamp(230px, 23vw, 340px);
+}
+
+.home-work__item {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  text-decoration: none;
+  color: #0a0a0a;
+  background: #0a0a0a;
+  flex: 1 1 0;
+  transition: box-shadow 0.3s ease;
+}
+
+.home-work__item--feature {
+  flex: 2 1 0;
+}
+
+.home-work__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  opacity: 0.94;
+}
+
+.home-work__item:hover img {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.home-work__item:hover {
+  box-shadow: -4px 0 0 rgba(255,59,92,0.55), 4px 0 0 rgba(33,199,194,0.55);
+}
+
+.home-work__num {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #edebdc;
+  letter-spacing: 0.05em;
+}
+
+.home-work__tagline {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  background: #edebdc;
+  padding: 4px 9px;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.home-work__item:hover .home-work__tagline {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.home-work__caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.home-work__caption span {
+  font-family: "Zalando Sans SemiExpanded", sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: #edebdc;
+}
+
+.home-work__caption em {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: 11px;
+  font-style: normal;
+  color: rgba(237,235,220,0.75);
+  flex-shrink: 0;
+}
+
+.home-work__item:hover .home-work__caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.home-work__item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 55%, rgba(0,0,0,0.75));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.home-work__item:hover::after {
+  opacity: 1;
+}
+
+.home-work__cta {
+  margin-top: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-top: 1px solid rgba(10,10,10,0.15);
+  padding-top: 24px;
+}
+
+.home-work__count {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(10,10,10,0.5);
+}
+
+/* =========================================================
+   4. CONTACT
+========================================================= */
+
+.home-contact {
+  padding: 140px 40px 160px;
+  background: #0a0a0a;
+  color: #edebdc;
+}
+
+.home-contact .home-label {
+  color: #edebdc;
+}
+
+.home-contact .home-label::before {
+  background: #edebdc;
+}
+
+.home-contact__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.home-contact__layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.home-contact__headline {
+  margin: 22px 0 20px;
+  font-family: "Zalando Sans SemiExpanded", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(40px, 6.4vw, 88px);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+}
+
+.home-contact__intro {
+  max-width: 460px;
+  margin: 0 0 36px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: rgba(237,235,220,0.72);
+}
+
+.home-contact__email-row {
+  border-top: 1px solid rgba(237,235,220,0.25);
+  padding-top: 24px;
+}
+
+.home-contact__email {
+  font-family: "Zalando Sans SemiExpanded", sans-serif;
+  font-weight: 700;
+  font-size: clamp(18px, 2vw, 24px);
+  color: #edebdc;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(237,235,220,0.35);
+  padding-bottom: 3px;
+  transition: border-color 0.3s ease, opacity 0.3s ease;
+}
+
+.home-contact__email:hover {
+  border-color: #edebdc;
+  opacity: 0.85;
+}
+
+/* ---- Right column: status card ---- */
+.home-contact__card {
+  background: rgba(237,235,220,0.055);
+  border: 1px solid rgba(237,235,220,0.16);
+  border-radius: 24px;
+  padding: 36px;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.home-contact__status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(237,235,220,0.75);
+}
+
+.home-contact__status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e8b23d;
+  box-shadow: 0 0 0 0 rgba(232,178,61,0.55);
+  animation: home-status-pulse 2.4s ease-out infinite;
+}
+
+@keyframes home-status-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(232,178,61,0.5); }
+  70%  { box-shadow: 0 0 0 8px rgba(232,178,61,0); }
+  100% { box-shadow: 0 0 0 0 rgba(232,178,61,0); }
+}
+
+.home-contact__prompt {
+  margin: 30px 0 18px;
+  text-align: center;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13.5px;
+  color: rgba(237,235,220,0.65);
+}
+
+.home-contact__action {
+  display: block;
+  text-align: center;
+  margin-bottom: 14px;
+  padding: 16px 20px;
+  border: 1px solid rgba(237,235,220,0.28);
+  border-radius: 14px;
+  color: #edebdc;
+  text-decoration: none;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13.5px;
+  font-weight: 500;
+  background: rgba(237,235,220,0.03);
+  transform: scale(1);
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    box-shadow 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.home-contact__action:hover {
+  background: rgba(237,235,220,0.1);
+  border-color: rgba(237,235,220,0.5);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+  transform: scale(1.015);
+}
+
+.home-contact__action:active {
+  transform: scale(0.985);
+  transition-duration: 0.12s;
+}
+
+.home-contact__action--toggle {
+  cursor: pointer;
+  width: 100%;
+  font: inherit;
+}
+
+.home-contact__form {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  margin-bottom: 0;
+  transition: max-height 0.4s ease, opacity 0.3s ease, margin-bottom 0.4s ease;
+}
+
+.home-contact__form.is-open {
+  max-height: 500px;
+  opacity: 1;
+  margin-bottom: 14px;
+}
+
+.home-contact__field {
+  display: block;
+  margin-bottom: 12px;
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.home-contact__field span {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(237,235,220,0.55);
+  margin-bottom: 6px;
+}
+
+.home-contact__field input,
+.home-contact__field select,
+.home-contact__field textarea {
+  width: 100%;
+  background: rgba(237,235,220,0.04);
+  border: 1px solid rgba(237,235,220,0.2);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #edebdc;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  resize: vertical;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.home-contact__field input:focus,
+.home-contact__field select:focus,
+.home-contact__field textarea:focus {
+  outline: none;
+  border-color: rgba(237,235,220,0.5);
+  background: rgba(237,235,220,0.07);
+}
+
+.home-contact__field select option {
+  background: #0a0a0a;
+}
+
+.home-contact__form-submit {
+  display: block;
+  width: 100%;
+  padding: 13px 20px;
+  border: 1px solid rgba(232,178,61,0.55);
+  border-radius: 10px;
+  background: rgba(232,178,61,0.1);
+  color: #edebdc;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.home-contact__form-submit:hover {
+  background: rgba(232,178,61,0.18);
+  border-color: rgba(232,178,61,0.8);
+}
+
+.home-contact__form-submit:active {
+  transform: scale(0.98);
+}
+
+.home-contact__form-hint {
+  margin: 10px 0 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: rgba(237,235,220,0.4);
+  text-align: center;
+}
+
+.home-contact__socials {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.home-contact__socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(237,235,220,0.08);
+  border: 1px solid rgba(237,235,220,0.14);
+  color: rgba(237,235,220,0.75);
+  font-size: 14px;
+  transform: scale(1);
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    color 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.home-contact__socials a:hover {
+  background: rgba(237,235,220,0.18);
+  border-color: rgba(237,235,220,0.4);
+  color: #edebdc;
+  transform: scale(1.08);
+}
+
+.home-contact__socials a:active {
+  transform: scale(0.94);
+  transition-duration: 0.12s;
+}
+
+.home-contact__footnote {
+  margin: 46px 0 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  color: rgba(237,235,220,0.4);
+}
+
+@media (max-width: 900px) {
+  .home-contact__layout { grid-template-columns: 1fr; gap: 44px; }
+  .home-contact__card { max-width: 480px; }
+}
+
+@media (max-width: 560px) {
+  .home-contact__card { padding: 26px; border-radius: 20px; }
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1024px) {
+  .home-hero { padding: 76px 28px 60px; }
+
+  /* flatten meta / layout / ticker into one flex column so we can
+     freely reorder: image first, then tagline, then title+cta.
+     .home-hero__layout becomes display:contents so its two children
+     (image-outer, title-col) drop into this same flex context
+     instead of staying locked together as one grid block. */
+  .home-hero__frame { display: flex; flex-direction: column; gap: 22px; }
+  .home-hero__layout { display: contents; }
+
+  .home-hero__image-outer {
+    order: 1;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    justify-self: center;
+  }
+  .home-hero__image-wrap {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/5;
+  }
+  .home-hero__meta { order: 2; }
+  .home-hero__title-col { order: 3; }
+  .home-hero__ticker { order: 4; }
+  .home-hero__title { text-align: left; }
+
+  .home-about { padding: 110px 28px; }
+  .home-about__grid { grid-template-columns: 1fr; gap: 30px; }
+  .home-about__body { margin-left: 0; max-width: none; }
+
+  .home-work { padding: 80px 28px 120px; }
+  .home-work__head { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .home-work__row { flex-direction: column; height: auto; }
+  .home-work__item,
+  .home-work__item--feature {
+    flex: 1 1 auto;
+    aspect-ratio: 4/5;
+  }
+
+  .home-contact { padding: 100px 28px 120px; }
+}
+
+@media (max-width: 768px) {
+  .home-corner { display: none; }
+
+  /* corners are hidden above, so it's safe to hard-contain the
+     frame here — this guarantees the parallax-scaled hero image
+     (gsap.set scale:1.18 in home.js) can never visually bleed
+     past the screen edge on mobile, whatever its actual box size
+     works out to. */
+  .home-hero__frame { overflow: hidden; }
+
+  .home-hero { min-height: auto; padding: 24px 20px 40px; }
+  .home-hero__frame { gap: 14px; }
+  .home-hero__meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-bottom: 0;
+    font-size: 9.5px;
+  }
+  .home-hero__title { font-size: clamp(28px, 8.4vw, 54px); }
+  .home-hero__image-outer { padding: 0 4px; margin-bottom: 0; max-width: 270px; }
+  .home-hero__image-wrap { aspect-ratio: 1 / 1; border-radius: 6px; }
+  .home-hero__title-col { margin-top: 0; }
+  .home-hero__cta { margin-top: 12px; }
+  .home-hero__ticker { margin-top: 8px; }
+  .home-hero__ticker-track { font-size: 12px; }
+  .home-hero__ticker-group { gap: 20px; padding-right: 20px; }
+  .home-hero__scroll { margin-top: 32px; }
+
+  .home-about { padding: 80px 20px; }
+  .home-about__body p { font-size: 14px; }
+
+  .home-work { padding: 60px 20px 90px; }
+  .home-work__headline { margin: 16px 0 0; }
+  .home-work__intro { max-width: none; }
+  .home-work__cta { justify-content: flex-start; }
+
+  .home-contact { padding: 80px 20px 90px; }
+  .home-contact__headline { margin: 18px 0 16px; }
+}
+
+@media (max-width: 480px) {
+  .home-hero__title { font-size: clamp(30px, 11vw, 42px); }
+  .home-work__item--feature { aspect-ratio: 1/1; }
+}
